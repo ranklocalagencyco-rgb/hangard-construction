@@ -3,8 +3,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/Container.astro";
 import Eyebrow from "../components/Eyebrow.astro";
+import FormSubmitFields from "../components/FormSubmitFields.astro";
 import { projectImage } from "../lib/images";
 import { site } from "../lib/site";
+import { formSubmit } from "../lib/forms";
 import { contactGraph } from "../lib/schema";
 
 const projectTypes = [
@@ -37,7 +39,7 @@ const labelClass =
       <div class="max-w-3xl">
         <Eyebrow class="mb-5">Contact</Eyebrow>
         <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-ink mb-5" style="text-wrap:balance">Request a quote</h1>
-        <p class="font-body text-body-lg text-slate max-w-xl">Tell us about your project. We'll arrange a site visit and send a clear, written quote — usually within one working day.</p>
+        <p class="font-body text-body-lg text-slate max-w-xl">Tell us about your project. We'll arrange a site visit and send a clear, written quote, usually within one working day.</p>
       </div>
     </Container>
   </header>
@@ -46,37 +48,34 @@ const labelClass =
     <Container>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-14">
         <div class="lg:col-span-7">
-          <!-- WebMCP declarative tool — lets AI agents fill this enquiry form.
-               Deliberately no `toolautosubmit`: the customer completes the enquiry.
-
-               TODO: this form has no delivery backend. Until one exists, submitting
-               reveals #enquiry-status and directs the customer to the phone, rather
-               than POSTing to "#" and silently discarding the lead. Wire up a form
-               endpoint (Web3Forms/Formspree) or a Vercel function + Resend, then
-               drop the submit handler at the foot of this file. -->
+          <!-- Posts to FormSubmit (src/lib/forms.ts), which emails the enquiry to the
+               inbox and redirects to /thank-you.
+               WebMCP declarative tool. Lets AI agents fill this enquiry form.
+               Deliberately no `toolautosubmit`: the customer completes the enquiry. -->
           <form
             id="enquiry-form"
-            action="#"
+            action={formSubmit.action}
             method="post"
             toolname="submit_enquiry"
-            tooldescription="Request a free, no-obligation quote from Hangard Construction, premium builders in Harefield and West London. Fill in the customer's contact details and a description of their project. Nothing is submitted automatically — the customer completes the enquiry themselves."
+            tooldescription="Request a free, no-obligation quote from Hangard Construction, premium builders in Harefield and West London. Fill in the customer's contact details and a description of their project. Nothing is submitted automatically. The customer reviews the form and presses Send enquiry themselves."
             class="grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
+            <FormSubmitFields subject="New enquiry from hg-construction.co.uk" id="f" />
             <div class="sm:col-span-1">
               <label class={labelClass} for="f-name">Full name</label>
-              <input id="f-name" name="name" required class={inputClass} placeholder="Jane Smith" toolparamdescription="The customer's full name." />
+              <input id="f-name" name="name" required autocomplete="name" class={inputClass} placeholder="Jane Smith" toolparamdescription="The customer's full name." />
             </div>
             <div class="sm:col-span-1">
               <label class={labelClass} for="f-phone">Phone</label>
-              <input id="f-phone" name="phone" type="tel" class={inputClass} placeholder="07000 000000" toolparamdescription="The customer's phone number. Optional." />
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" class={inputClass} placeholder="07000 000000" toolparamdescription="The customer's phone number. Optional." />
             </div>
             <div class="sm:col-span-1">
               <label class={labelClass} for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" required class={inputClass} placeholder="jane@email.com" toolparamdescription="The customer's email address." />
+              <input id="f-email" name="email" type="email" required autocomplete="email" class={inputClass} placeholder="jane@email.com" toolparamdescription="The customer's email address." />
             </div>
             <div class="sm:col-span-1">
               <label class={labelClass} for="f-area">Postcode / area</label>
-              <input id="f-area" name="area" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'." />
+              <input id="f-area" name="area" autocomplete="postal-code" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'." />
             </div>
             <div class="sm:col-span-2">
               <label class={labelClass} for="f-type">Project type</label>
@@ -93,15 +92,6 @@ const labelClass =
               <p class="font-caption text-caption text-slate">No obligation. We never share your details.</p>
             </div>
           </form>
-
-          <div id="enquiry-status" role="status" hidden class="mt-8 border-l-2 border-brass bg-surface p-6">
-            <p class="font-heading text-headline-sm text-ink mb-2">Nearly there — give us a ring</p>
-            <p class="font-body text-body-md text-slate">
-              The quickest way to reach us right now is by phone. Call
-              <a href={`tel:${site.phoneHref}`} class="text-brass-deep underline underline-offset-2 hover:text-ink transition-colors">{site.phoneDisplay}</a>
-              (Mon–Sat, 8am–6pm) and quote your postcode. Your details are still on screen — nothing has been sent.
-            </p>
-          </div>
         </div>
 
         <div class="lg:col-span-4 lg:col-start-9">
@@ -132,24 +122,8 @@ const labelClass =
   <section class="pb-14 md:pb-24">
     <Container>
       <div class="aspect-[21/9] border border-stone overflow-hidden">
-        <Image src={projectImage("p21.png")} alt="Hangard Construction — West London & the Home Counties" width={1600} quality={65} class="w-full h-full object-cover" loading="lazy" />
+        <Image src={projectImage("p21.png")} alt="Hangard Construction, West London & the Home Counties" width={1600} quality={65} class="w-full h-full object-cover" loading="lazy" />
       </div>
     </Container>
   </section>
-
-  <script is:inline>
-    // Interim: there is no form endpoint, so `action="#"` would reload the page and
-    // discard the enquiry. Hold the submit and point the customer at the phone
-    // instead. Delete this once a real endpoint is wired up (see the form's TODO).
-    (() => {
-      const form = document.getElementById("enquiry-form");
-      const status = document.getElementById("enquiry-status");
-      if (!form || !status) return;
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        status.hidden = false;
-        status.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-    })();
-  </script>
 </BaseLayout>

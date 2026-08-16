@@ -16,12 +16,14 @@ interface Props {
   ogImage?: string;
   /** shorter description for social cards (≤125 chars); falls back to description */
   ogDescription?: string;
+  /** keep the page out of search results (e.g. post-submission landing pages) */
+  noindex?: boolean;
 }
-const { title, description, jsonLd, ogImage = "/og/og-default.jpg", ogDescription } = Astro.props;
+const { title, description, jsonLd, ogImage = "/og/og-default.jpg", ogDescription, noindex = false } = Astro.props;
 const ogDesc = ogDescription ?? description;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageUrl = new URL(ogImage, site.url).href;
-const ogImageAlt = `${site.name} — premium builders in West London`;
+const ogImageAlt = `${site.name}, premium builders in West London`;
 const graph = jsonLd ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }) : null;
 ---
 
@@ -33,6 +35,7 @@ const graph = jsonLd ? JSON.stringify({ "@context": "https://schema.org", "@grap
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo/hg-mark-v2.png" />
@@ -58,7 +61,7 @@ const graph = jsonLd ? JSON.stringify({ "@context": "https://schema.org", "@grap
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- WebMCP: exposes site tools to AI agents (Chrome origin trial).
-         Must stay an external script — the origin-trial token is a third-party
+         Must stay an external script. The origin-trial token is a third-party
          token, which Chrome only honours when injected from an external file. -->
     <script src="/webmcp.js" defer is:inline></script>
 

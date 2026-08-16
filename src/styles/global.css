@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Hangard Construction — design system (Tailwind v4 @theme)
+   Hangard Construction design system (Tailwind v4 @theme)
    Ported from the shipped tailwind.config. Source of truth:
    Hanken Grotesk (headings) + Inter (body), warm Ink/Bone/Brass.
    ============================================================ */
@@ -13,7 +13,7 @@
   --color-slate: #586069; /* muted / secondary text */
   --color-stone: #e3ddd2; /* hairlines, borders */
   --color-bone: #f6f4ef; /* page background (warm off-white) */
-  --color-brass: #b08a4f; /* accent — eyebrows, rules, CTAs on dark */
+  --color-brass: #b08a4f; /* accent for eyebrows, rules, CTAs on dark */
   --color-brass-deep: #82622f; /* AA-safe gold (>=5:1) for small text on light bg */
   --color-bronze: #8a6a3a; /* brass hover/active */
   --color-surface: #ffffff; /* cards, inputs */
@@ -150,7 +150,7 @@ body {
   border-radius: 2px;
 }
 
-/* Long-form Journal article body — matches the site type system on rendered markdown */
+/* Long-form Journal article body. Matches the site type system on rendered markdown */
 .article-body {
   font-family: var(--font-body);
   font-size: 17px;

@@ -1,0 +1,27 @@
+---
+/**
+ * The hidden configuration every FormSubmit form needs, plus a honeypot.
+ * Drop inside any <form> that posts to `formSubmit.action`.
+ */
+import { formSubmit } from "../lib/forms";
+import { site } from "../lib/site";
+
+interface Props {
+  /** Subject line of the email that lands in the inbox */
+  subject: string;
+  /** Prefix for the honeypot's id, must be unique per page */
+  id: string;
+}
+const { subject, id } = Astro.props;
+const page = new URL(Astro.url.pathname, site.url).href;
+---
+<input type="hidden" name="_subject" value={subject} />
+<input type="hidden" name="_template" value={formSubmit.template} />
+<input type="hidden" name="_captcha" value={String(formSubmit.captcha)} />
+<input type="hidden" name="_next" value={formSubmit.next} />
+<input type="hidden" name="page" value={page} />
+<!-- Honeypot: invisible to people, filled by bots. FormSubmit drops any submission where it is non-empty. -->
+<div style="display:none" aria-hidden="true">
+  <label for={`${id}-honey`}>Leave this field empty</label>
+  <input id={`${id}-honey`} type="text" name="_honey" tabindex="-1" autocomplete="off" toolparamdescription="Anti-spam field. Must be left empty." />
+</div>

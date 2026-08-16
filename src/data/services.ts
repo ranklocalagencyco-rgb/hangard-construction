@@ -11,14 +11,14 @@ export const services: Service[] = [
     metaDescription:
       "Single, double-storey, wrap-around and side-return house extensions across West London & the Home Counties. Design-and-build, planning handled. Free quotes.",
     h1: "House Extensions in Harefield & West London",
-    lead: "Single, double-storey and wrap-around extensions that add the space — and the light — your home has been missing.",
+    lead: "Single, double-storey and wrap-around extensions that add the space, and the light, your home has been missing.",
     cardBlurb:
       "Single, double-storey and wrap-around extensions, project-managed end to end.",
     cardImage: "p08.png",
     heroImage: "p13.png",
     overviewHeading: "Extensions, designed and built as one.",
     overviewBody:
-      "An extension is the most reliable way to add genuine living space to a home you already love. We design the right footprint for your plot and your street, engineer it properly, and finish it so the new space feels original — not bolted on.",
+      "An extension is the most reliable way to add genuine living space to a home you already love. We design the right footprint for your plot and your street, engineer it properly, and finish it so the new space feels original, not bolted on.",
     overviewBullets: [
       "Single, double-storey, wrap-around and side-return",
       "Kitchen and open-plan living extensions with steel structure",
@@ -43,10 +43,10 @@ export const services: Service[] = [
       { src: "p13.png", alt: "Double-storey side extension on a period West London home" },
     ],
     faqs: [
-      { q: "How much does a house extension cost in West London?", a: "It depends on size, structure and finish — a single-storey rear extension typically starts well into five figures, with double-storey and wrap-around projects costing more. We give a clear, written quote after a survey." },
+      { q: "How much does a house extension cost in West London?", a: "It depends on size, structure and finish. A single-storey rear extension typically starts well into five figures, with double-storey and wrap-around projects costing more. We give a clear, written quote after a survey." },
       { q: "Do I need planning permission for an extension?", a: "Many extensions fall under permitted development, but size, height and conservation status all matter. We advise early and prepare any planning or building-regs applications for you." },
       { q: "How long does a single-storey extension take?", a: "Most single-storey extensions take around 10–16 weeks on site, depending on groundworks, structure and finish. We give you a programme before we start." },
-      { q: "Will an extension add value to my home?", a: "A well-designed extension that improves how the whole house works usually adds value — particularly kitchen and open-plan projects. We design for liveability first, which is what buyers pay for." },
+      { q: "Will an extension add value to my home?", a: "A well-designed extension that improves how the whole house works usually adds value, particularly kitchen and open-plan projects. We design for liveability first, which is what buyers pay for." },
       { q: "Do you offer design and build?", a: "Yes. We can take a project from first sketch through structural engineering, planning and construction under one accountable team, so there are no gaps between designer and builder." },
     ],
     featuredAreas: ["ealing", "richmond", "chiswick"],
@@ -62,7 +62,7 @@ export const services: Service[] = [
     metaDescription:
       "Full-house renovations, period restoration and structural alterations across West London & the Home Counties, finished to an exacting standard by one team.",
     h1: "Home Renovations & Refurbishments in Harefield & West London",
-    lead: "Whole-house refurbishments and period restoration — managed end to end, finished to the standard the house deserves.",
+    lead: "Whole-house refurbishments and period restoration, managed end to end and finished to the standard the house deserves.",
     cardBlurb:
       "Full-house refurbishments, period restoration and structural alterations.",
     cardImage: "p19.png",
@@ -95,7 +95,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "How much does a full house renovation cost?", a: "It varies widely with scope, the age of the property and the level of finish. After a survey we set out a clear, itemised quote so you can see exactly where the budget goes." },
-      { q: "Where do I start with renovating a period home?", a: "Start with the structure, damp and services — the unglamorous parts that protect everything else. We survey first and sequence the work so money is spent in the right order." },
+      { q: "Where do I start with renovating a period home?", a: "Start with the structure, damp and services, the unglamorous parts that protect everything else. We survey first and sequence the work so money is spent in the right order." },
       { q: "Do I need planning permission to renovate?", a: "Internal renovation usually doesn't, but extensions, external changes and listed or conservation-area homes often do. We advise and handle any applications." },
       { q: "How long does a whole-house renovation take?", a: "Most full renovations run from a few months to the best part of a year depending on size and complexity. You'll have a programme and regular updates throughout." },
       { q: "Can you renovate a listed building or conservation-area home?", a: "Yes. We work sympathetically with original fabric and manage the consents these homes require, so the work is both beautiful and compliant." },
@@ -113,13 +113,13 @@ export const services: Service[] = [
     metaDescription:
       "High-value basement excavation, underpinning and conversions across prime central and West London. Waterproofing, party wall and structural engineering handled.",
     h1: "Basement Conversions in Harefield, Kensington & Prime London",
-    lead: "New living space below the footprint of your home — excavated, waterproofed and finished to a luxury standard.",
+    lead: "New living space below the footprint of your home, excavated, waterproofed and finished to a luxury standard.",
     cardBlurb: "Excavation, underpinning and luxury basement conversions.",
     cardImage: "p23.png",
     heroImage: "basement-living-room.png",
     overviewHeading: "Basements, engineered before they're finished.",
     overviewBody:
-      "A basement is the most technically demanding way to add space — and the most rewarding when it's done properly. We lead with structural engineering, waterproofing and party-wall discipline, then finish the space as a genuine part of the home.",
+      "A basement is the most technically demanding way to add space, and the most rewarding when it's done properly. We lead with structural engineering, waterproofing and party-wall discipline, then finish the space as a genuine part of the home.",
     overviewBullets: [
       "Basement excavation and underpinning",
       "Sub-house and garden basements with lightwells",
@@ -144,11 +144,11 @@ export const services: Service[] = [
       { src: "basement-gym-studio.png", alt: "Basement gym and studio with mirrored wall and rubber flooring" },
     ],
     faqs: [
-      { q: "How much does a basement conversion cost in London?", a: "Basements are the highest-ticket work we do — cost depends on depth, ground conditions and finish. We quote in writing after structural and ground assessment, with no surprises." },
+      { q: "How much does a basement conversion cost in London?", a: "Basements are the highest-ticket work we do, and cost depends on depth, ground conditions and finish. We quote in writing after structural and ground assessment, with no surprises." },
       { q: "Do I need planning permission for a basement?", a: "Often yes, particularly in prime boroughs and conservation areas, alongside building regs and a party-wall process. We manage all of it as part of the project." },
       { q: "How long does a basement conversion take?", a: "Most basement projects run several months to a year given the excavation, structural and waterproofing stages. We programme each phase and keep you informed." },
       { q: "Is my house suitable for a basement?", a: "Most homes can take a basement, but ground conditions, the water table and neighbouring structures all matter. A ground and structural survey tells us for certain." },
-      { q: "What is underpinning and do I need it?", a: "Underpinning extends and strengthens existing foundations so the house sits safely above the new space. Whether it's needed depends on depth and existing footings — the engineer specifies it." },
+      { q: "What is underpinning and do I need it?", a: "Underpinning extends and strengthens existing foundations so the house sits safely above the new space. Whether it's needed depends on depth and existing footings, and the engineer specifies it." },
     ],
     featuredAreas: ["kensington", "chelsea", "fulham"],
     relatedServices: ["services/extensions", "maintenance/property-maintenance"],
@@ -170,7 +170,7 @@ export const services: Service[] = [
     heroImage: "p30.png",
     overviewHeading: "Loft Conversions, done properly.",
     overviewBody:
-      "A loft is often the most cost-effective room you'll ever add. We design the right conversion for your roof and your street, handle the structure and building regs, and finish it as a genuine bedroom suite — not an afterthought.",
+      "A loft is often the most cost-effective room you'll ever add. We design the right conversion for your roof and your street, handle the structure and building regs, and finish it as a genuine bedroom suite, not an afterthought.",
     overviewBullets: [
       "Dormer, hip-to-gable, L-shaped and mansard",
       "Staircase design that works with your landing",
@@ -214,13 +214,13 @@ export const services: Service[] = [
     metaDescription:
       "New roofs, re-roofing, flat roofs and repairs across West London & the Home Counties. Heritage slate and tile, chimneys, fascias and guttering. Free quotes.",
     h1: "Roofing Services in Harefield & West London",
-    lead: "New roofs, re-roofing, flat roofs and repairs — including heritage slate and tile on period and prime properties.",
+    lead: "New roofs, re-roofing, flat roofs and repairs, including heritage slate and tile on period and prime properties.",
     cardBlurb: "New roofs, re-roofing, flat roofs and repairs.",
     cardImage: "p22.png",
     heroImage: "p22.png",
     overviewHeading: "A roof is the one thing you can't get wrong.",
     overviewBody:
-      "Everything else in a home depends on the roof above it. We re-roof, repair and detail roofs properly — the right materials, correct flashing and clean lines — on everything from terraces to heritage and prime-central properties.",
+      "Everything else in a home depends on the roof above it. We re-roof, repair and detail roofs properly, with the right materials, correct flashing and clean lines, on everything from terraces to heritage and prime-central properties.",
     overviewBullets: [
       "New roofs and full re-roofing",
       "Flat roofs in GRP, EPDM and felt",
@@ -247,9 +247,9 @@ export const services: Service[] = [
     faqs: [
       { q: "How much does a new roof cost in the UK?", a: "Cost depends on roof size, pitch, material and access. We survey, set out the options in writing and include scaffolding and waste in the quote." },
       { q: "When should I re-roof and how long does a roof last?", a: "A good tiled or slate roof lasts decades; re-roof when repairs become frequent or the underlay and battens fail. An inspection tells you whether repair or replacement is the better spend." },
-      { q: "Do you do emergency roof repairs?", a: "Yes — we respond quickly to leaks and storm damage to make the roof safe and watertight before arranging a permanent repair." },
+      { q: "Do you do emergency roof repairs?", a: "Yes. We respond quickly to leaks and storm damage to make the roof safe and watertight before arranging a permanent repair." },
       { q: "What are the signs my roof needs replacing?", a: "Slipped or missing tiles, recurring leaks, sagging lines, daylight in the loft and failing flashing are all signs. We'll give you a straight answer at inspection." },
-      { q: "Do you provide scaffolding?", a: "Yes. Safe access is part of the job — scaffolding is arranged and included in our quote where the work needs it." },
+      { q: "Do you provide scaffolding?", a: "Yes. Safe access is part of the job, so scaffolding is arranged and included in our quote where the work needs it." },
     ],
     featuredAreas: ["watford", "uxbridge", "ruislip"],
     relatedServices: ["maintenance/property-maintenance", "maintenance/patios-driveways"],
@@ -266,13 +266,13 @@ export const services: Service[] = [
     metaDescription:
       "Full kitchen design, supply and installation across West London & the Home Counties. Bespoke and fitted kitchens, worktops, plumbing, electrics and tiling.",
     h1: "Kitchen Fitters in Harefield & West London",
-    lead: "Full kitchen design, supply and installation — units, worktops, plumbing, electrics and tiling by one team.",
+    lead: "Full kitchen design, supply and installation, with units, worktops, plumbing, electrics and tiling by one team.",
     cardBlurb: "Full kitchen design, supply and installation by one team.",
     cardImage: "p02.png",
     heroImage: "kitchen-orangery-island.png",
     overviewHeading: "One team for the whole kitchen.",
     overviewBody:
-      "A kitchen pulls together joinery, plumbing, electrics, tiling and finishing — which is exactly why it goes wrong when it's split across separate trades. We design, supply and fit the whole thing, so it lands on time and lines up perfectly.",
+      "A kitchen pulls together joinery, plumbing, electrics, tiling and finishing, which is exactly why it goes wrong when it's split across separate trades. We design, supply and fit the whole thing, so it lands on time and lines up perfectly.",
     overviewBullets: [
       "Full design, supply and installation",
       "Bespoke and fitted kitchens to any layout",
@@ -299,7 +299,7 @@ export const services: Service[] = [
     faqs: [
       { q: "How much does a fitted kitchen cost?", a: "It depends on the units, worktops and appliances you choose and the work behind them. We give an itemised quote so you can see the cabinetry, trades and finishes separately." },
       { q: "How long does it take to fit a kitchen?", a: "A straightforward kitchen swap takes 1–2 weeks; a new layout with moved services and tiling takes longer. We give you a clear schedule before we start." },
-      { q: "Do you supply-and-fit or fit-only?", a: "Both. We can design and supply the whole kitchen or fit a kitchen you've bought — either way the trades behind it are ours." },
+      { q: "Do you supply-and-fit or fit-only?", a: "Both. We can design and supply the whole kitchen or fit a kitchen you've bought. Either way, the trades behind it are ours." },
       { q: "Can you move plumbing and gas for a new layout?", a: "Yes. Moving sinks, appliances, gas and electrics is part of a full kitchen project, carried out by qualified, registered tradespeople." },
     ],
     featuredAreas: ["watford", "uxbridge", "amersham"],
@@ -314,13 +314,13 @@ export const services: Service[] = [
     metaDescription:
       "Full bathroom design and installation across West London & the Home Counties. En-suites, wet rooms, walk-in showers, tiling, plumbing and underfloor heating.",
     h1: "Bathroom Fitters in Harefield & West London",
-    lead: "Bathrooms, en-suites and wet rooms — fully fitted, including tiling, plumbing and underfloor heating.",
+    lead: "Bathrooms, en-suites and wet rooms, fully fitted, including tiling, plumbing and underfloor heating.",
     cardBlurb: "Bathrooms, en-suites and wet rooms, fully fitted.",
     cardImage: "p24.png",
     heroImage: "bathroom-copper-bath-marble.png",
-    overviewHeading: "Bathrooms that feel calm — and stay watertight.",
+    overviewHeading: "Bathrooms that feel calm and stay watertight.",
     overviewBody:
-      "A good bathroom is equal parts plumbing discipline and finishing craft. We waterproof and plumb it correctly, then tile and finish it to a serene, hotel-grade standard — all by one team that owns the result.",
+      "A good bathroom is equal parts plumbing discipline and finishing craft. We waterproof and plumb it correctly, then tile and finish it to a serene, hotel-grade standard, all by one team that owns the result.",
     overviewBullets: [
       "Full bathroom design and installation",
       "En-suites, cloakrooms and family bathrooms",
@@ -347,7 +347,7 @@ export const services: Service[] = [
     faqs: [
       { q: "How much does a new bathroom cost?", a: "It depends on the suite, tiling and any layout changes. We quote in writing with the sanitaryware, tiling and trades set out clearly." },
       { q: "How long does a bathroom installation take?", a: "A typical bathroom takes around 1–2 weeks; wet rooms and full re-plumbs take a little longer. You'll have a schedule before work begins." },
-      { q: "Can you fit a wet room in a small space?", a: "Yes — wet rooms often suit small or awkward spaces well. We tank the floor and walls properly so it stays dry for the long term." },
+      { q: "Can you fit a wet room in a small space?", a: "Yes. Wet rooms often suit small or awkward spaces well. We tank the floor and walls properly so it stays dry for the long term." },
       { q: "Do you handle the plumbing and tiling too?", a: "Yes. Plumbing, tiling, electrics and finishing are all part of the job and carried out by our own team, so nothing falls between trades." },
     ],
     featuredAreas: ["watford", "uxbridge", "pinner"],
@@ -362,7 +362,7 @@ export const services: Service[] = [
     metaDescription:
       "NICEIC and Part P electricians across West London & the Home Counties. Rewires, consumer unit upgrades, EV chargers, EICR testing and emergency call-outs.",
     h1: "Electricians in Harefield & West London",
-    lead: "Rewires, consumer units, EV chargers, EICR testing and emergency call-outs — safe, certified and tidy.",
+    lead: "Rewires, consumer units, EV chargers, EICR testing and emergency call-outs. Safe, certified and tidy.",
     cardBlurb: "Rewires, consumer units, fault-finding and emergency call-outs.",
     cardImage: "p19.png",
     heroImage: "elec-consumer-unit-install.png",
@@ -395,7 +395,7 @@ export const services: Service[] = [
     faqs: [
       { q: "How much does it cost to rewire a house?", a: "It depends on the size of the property and how much is being replaced. We survey first and quote in writing, including making good and certification." },
       { q: "How much does an electrician charge per hour or day?", a: "Smaller jobs are priced by the hour or half-day; larger work is quoted as a fixed price so you know the cost up front. We're happy to set this out before starting." },
-      { q: "Do you install home EV chargers?", a: "Yes — we install and register home EV charge points, checking your supply and consumer unit can support the load." },
+      { q: "Do you install home EV chargers?", a: "Yes. We install and register home EV charge points, checking your supply and consumer unit can support the load." },
       { q: "Are your electricians NICEIC and Part P registered?", a: "Our electrical work is carried out to current regulations and certified under the relevant competent-person scheme, with paperwork provided on completion." },
       { q: "Do you offer emergency electrician call-outs?", a: "Yes. We respond quickly to make faults safe and restore power, then arrange any follow-up work needed." },
     ],
@@ -413,11 +413,11 @@ export const services: Service[] = [
     metaDescription:
       "Gas Safe plumbing and heating across West London & the Home Counties. Boiler installation, central heating, underfloor heating, leaks and emergency repairs.",
     h1: "Plumbing & Heating in Harefield & West London",
-    lead: "Boilers, central heating, underfloor heating and emergency repairs — Gas Safe and reliable.",
+    lead: "Boilers, central heating, underfloor heating and emergency repairs. Gas Safe and reliable.",
     cardBlurb: "Boilers, central heating, plumbing and emergency repairs.",
     cardImage: "plumbing-radiator-thermostatic-valve.png",
     heroImage: "plumbing-copper-pipe-repair.png",
-    overviewHeading: "Warm, dry and working — and quick when it isn't.",
+    overviewHeading: "Warm, dry and working, and quick when it isn't.",
     overviewBody:
       "Heating and plumbing only get noticed when they fail, usually at the worst moment. We install and maintain boilers, heating and plumbing properly, and respond fast when something needs putting right.",
     overviewBullets: [
@@ -445,9 +445,9 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "How much does a new boiler cost?", a: "It depends on the boiler type, size and any system upgrades. We assess your home, recommend the right unit and quote a fixed installed price." },
-      { q: "Are you Gas Safe registered?", a: "Yes — all gas work is carried out by Gas Safe registered engineers, with certification on completion." },
+      { q: "Are you Gas Safe registered?", a: "Yes. All gas work is carried out by Gas Safe registered engineers, with certification on completion." },
       { q: "Do you offer emergency plumbing?", a: "Yes. We respond quickly to leaks, breakdowns and no-heat situations to make things safe and get you working again." },
-      { q: "Can you install underfloor heating?", a: "Yes — we design and install warm-water underfloor heating, ideal for extensions, kitchens and bathrooms with stone or tiled floors." },
+      { q: "Can you install underfloor heating?", a: "Yes. We design and install warm-water underfloor heating, ideal for extensions, kitchens and bathrooms with stone or tiled floors." },
     ],
     featuredAreas: ["uxbridge", "ruislip", "northwood"],
     relatedServices: ["installations/bathrooms", "maintenance/property-maintenance"],
@@ -467,7 +467,7 @@ export const services: Service[] = [
     heroImage: "p31.png",
     overviewHeading: "One trusted firm for everything a property needs.",
     overviewBody:
-      "Good maintenance is the quiet work that keeps a property right and protects its value. We handle planned and reactive maintenance across the building fabric and services — discreetly, reliably, and to the standard prime and managed property demands.",
+      "Good maintenance is the quiet work that keeps a property right and protects its value. We handle planned and reactive maintenance across the building fabric and services, discreetly, reliably and to the standard prime and managed property demands.",
     overviewBullets: [
       "Planned and reactive maintenance",
       "Landlord and managing-agent services",
@@ -493,7 +493,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Do you offer maintenance contracts?", a: "Yes. We set up planned-maintenance agreements with a single point of contact, tailored to the property and how often it needs attention." },
-      { q: "Do you work with landlords and managing agents?", a: "Yes — we provide reliable reactive and planned maintenance for landlords and managing agents, with clear reporting and quick turnaround." },
+      { q: "Do you work with landlords and managing agents?", a: "Yes. We provide reliable reactive and planned maintenance for landlords and managing agents, with clear reporting and quick turnaround." },
       { q: "Do you cover prime central London properties?", a: "Yes. We're experienced in discreet, high-standard maintenance for prime and high-net-worth homes across central London." },
       { q: "Can you handle emergency repairs?", a: "Yes. We respond quickly to leaks, failures and damage to make a property safe before completing a permanent repair." },
     ],
@@ -509,7 +509,7 @@ export const services: Service[] = [
     metaDescription:
       "Block paving, resin-bound & gravel driveways, patios and paving across West London. Permeable, SuDS-compliant & properly drained. Free quotes.",
     h1: "Driveways & Patios in Harefield & West London",
-    lead: "Block paving, resin-bound and gravel driveways, patios and paving — properly drained and built to last.",
+    lead: "Block paving, resin-bound and gravel driveways, patios and paving, properly drained and built to last.",
     cardBlurb: "Block paving, resin and gravel driveways, patios and paving.",
     cardImage: "p21.png",
     heroImage: "p21.png",
@@ -541,7 +541,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "How much does a new driveway cost?", a: "It depends on size, the surface you choose and the groundworks needed. We survey, recommend the right build-up and quote a fixed price including drainage." },
-      { q: "Resin vs block paving — which is better?", a: "Block paving is hard-wearing and easy to repair; resin is smooth, permeable and low-maintenance. We'll talk you through which suits your home, use and budget." },
+      { q: "Is resin or block paving better?", a: "Block paving is hard-wearing and easy to repair; resin is smooth, permeable and low-maintenance. We'll talk you through which suits your home, use and budget." },
       { q: "Do I need planning permission for a driveway?", a: "Permeable surfaces usually don't need permission; non-permeable driveways over a certain size that drain to the road may. We advise and design for compliance." },
       { q: "How long does a driveway take to install?", a: "Most driveways take around one to two weeks depending on size, drainage and surface. We give you a programme before starting." },
       { q: "Are your driveways permeable / SuDS-compliant?", a: "We can build permeable, SuDS-compliant driveways in resin, gravel and permeable block to manage surface water correctly." },
@@ -558,16 +558,16 @@ export const services: Service[] = [
     metaDescription:
       "Garden design and build across West London & the Home Counties. Hard and soft landscaping, patios, planting, lawns, garden rooms, lighting and irrigation.",
     h1: "Landscaping & Garden Design in Harefield & West London",
-    lead: "Garden design and build — hard and soft landscaping, garden rooms, lighting and planting.",
+    lead: "Garden design and build, covering hard and soft landscaping, garden rooms, lighting and planting.",
     cardBlurb: "Garden design and build, hard and soft landscaping.",
     cardImage: "p20.png",
     heroImage: "landscaping-garden-dusk-lighting.png",
     overviewHeading: "A garden that works as another room.",
     overviewBody:
-      "A good garden is designed, not just planted. We bring structure, levels and planting together — patios, walls, lawns, lighting and garden rooms — to make an outdoor space you actually use, in every season.",
+      "A good garden is designed, not just planted. We bring structure, levels and planting together, from patios, walls and lawns to lighting and garden rooms, to make an outdoor space you actually use, in every season.",
     overviewBullets: [
       "Garden design and build",
-      "Hard landscaping — patios, walls, steps",
+      "Hard landscaping, including patios, walls and steps",
       "Soft landscaping, planting and lawns",
       "Garden rooms, decking, pergolas and lighting",
     ],
@@ -591,7 +591,7 @@ export const services: Service[] = [
     faqs: [
       { q: "How much does landscaping a garden cost?", a: "It depends on the size, the amount of hard landscaping and the planting and extras you want. We design first, then quote each element clearly." },
       { q: "How long does a garden project take?", a: "From a couple of weeks for a patio to several weeks for a full design-and-build garden. We give you a programme once the design is agreed." },
-      { q: "Do you offer design and build?", a: "Yes — we design the garden and build it with the same team, so the finished space matches the drawings." },
+      { q: "Do you offer design and build?", a: "Yes. We design the garden and build it with the same team, so the finished space matches the drawings." },
       { q: "What's the best time of year to landscape?", a: "Hard landscaping can be built year-round; planting is happiest in spring and autumn. We plan the programme around the work and the planting windows." },
     ],
     featuredAreas: ["windsor", "ascot", "beaconsfield"],

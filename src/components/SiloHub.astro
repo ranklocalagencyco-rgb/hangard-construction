@@ -8,6 +8,7 @@ import Container from "./Container.astro";
 import Eyebrow from "./Eyebrow.astro";
 import ServiceGrid from "./ServiceGrid.astro";
 import CTASection from "./CTASection.astro";
+import HeroForm from "./HeroForm.astro";
 
 interface Props {
   silo: Silo;
@@ -17,17 +18,17 @@ const { silo } = Astro.props;
 const meta: Record<Silo, { h1: string; lead: string; hero: string }> = {
   services: {
     h1: "Construction & renovation services",
-    lead: "Five structural services — extensions, renovations, basement and loft conversions and roofing — delivered by one accountable team across West London and the Home Counties.",
+    lead: "Extensions, renovations, basement and loft conversions and roofing. Five structural services delivered by one accountable team across West London and the Home Counties.",
     hero: "p18.png",
   },
   installations: {
     h1: "Installations",
-    lead: "Kitchens, bathrooms, electrical work and plumbing & heating — designed, supplied and installed to a precise, lasting standard by one team.",
+    lead: "Kitchens, bathrooms, electrical work and plumbing & heating, designed, supplied and installed to a precise, lasting standard by one team.",
     hero: "kitchen-orangery-island.png",
   },
   maintenance: {
     h1: "Property maintenance & outdoor",
-    lead: "Property maintenance, driveways, patios and landscaping — the work that keeps your home and grounds right, all year round.",
+    lead: "Property maintenance, driveways, patios and landscaping. The work that keeps your home and grounds right, all year round.",
     hero: "landscaping-garden-dusk-lighting.png",
   },
 };
@@ -42,7 +43,7 @@ const ctaHeading =
 ---
 <header class="relative pt-20 bg-black text-bone overflow-hidden">
   <div class="absolute inset-0 z-0 opacity-60">
-    <Image src={projectImage(m.hero)} alt={`${silos[silo].label} — recent project`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+    <Image src={projectImage(m.hero)} alt={`Recent ${silos[silo].label.toLowerCase()} project`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
   </div>
   <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.92), rgba(22,29,36,.55))"></div>
   <div class="relative z-20">
@@ -51,10 +52,15 @@ const ctaHeading =
         <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
         <span class="text-bone/80">{silos[silo].label}</span>
       </nav>
-      <div class="max-w-3xl pt-8 pb-20 md:pb-28">
-        <Eyebrow dark class="mb-5">{silos[silo].eyebrow}</Eyebrow>
-        <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{m.h1}</h1>
-        <p class="font-body text-body-lg text-bone/80 max-w-xl">{m.lead}</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+        <div class="lg:col-span-7">
+          <Eyebrow dark class="mb-5">{silos[silo].eyebrow}</Eyebrow>
+          <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{m.h1}</h1>
+          <p class="font-body text-body-lg text-bone/80 max-w-xl">{m.lead}</p>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <HeroForm context={silos[silo].label} />
+        </div>
       </div>
     </Container>
   </div>

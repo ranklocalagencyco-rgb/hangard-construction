@@ -6,14 +6,15 @@ import Eyebrow from "../components/Eyebrow.astro";
 import Icon from "../components/Icon.astro";
 import ProcessSteps from "../components/ProcessSteps.astro";
 import CTASection from "../components/CTASection.astro";
+import HeroForm from "../components/HeroForm.astro";
 import { projectImage } from "../lib/images";
 import { aboutGraph } from "../lib/schema";
 
 const values = [
-  { t: "Craftsmanship", b: "The details others skip — shadow gaps, flush reveals, true lines — are where we spend our time." },
+  { t: "Craftsmanship", b: "Shadow gaps, flush reveals, true lines. The details others skip are where we spend our time." },
   { t: "Accountability", b: "One team owns your project end to end. No finger-pointing between trades." },
   { t: "Communication", b: "A named contact, regular updates and no surprises on cost or programme." },
-  { t: "Respect for your home", b: "Dust protection, daily clean-downs and considerate working — you still live here." },
+  { t: "Respect for your home", b: "Dust protection, daily clean-downs and considerate working, because you still live here." },
 ];
 ---
 <BaseLayout
@@ -32,10 +33,15 @@ const values = [
           <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
           <span class="text-bone/80">About</span>
         </nav>
-        <div class="max-w-3xl pt-8 pb-20 md:pb-28">
-          <Eyebrow dark class="mb-5">About us</Eyebrow>
-          <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Built around you. Finished to perfection.</h1>
-          <p class="font-body text-body-lg text-bone/80 max-w-xl">Hangard Construction is a premium construction and renovation firm based in Harefield, working across West London and the Home Counties.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+          <div class="lg:col-span-7">
+            <Eyebrow dark class="mb-5">About us</Eyebrow>
+            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Built around you. Finished to perfection.</h1>
+            <p class="font-body text-body-lg text-bone/80 max-w-xl">Hangard Construction is a premium construction and renovation firm based in Harefield, working across West London and the Home Counties.</p>
+          </div>
+          <div class="lg:col-span-5 lg:col-start-8">
+            <HeroForm context="About page" heading="Talk to the team" intro="Tell us a little about your home and your plans. We'll be in touch within one working day." />
+          </div>
         </div>
       </Container>
     </div>
@@ -50,7 +56,7 @@ const values = [
           <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-7">A builder with an architect's discipline.</h2>
           <div class="space-y-5 font-body text-body-md text-slate max-w-2xl">
             <p>Hangard Construction was founded to do one thing properly: deliver high-value home projects from concept to completion without the gaps that let standards slip. We bring design, structural work and finishing together under a single, accountable team.</p>
-            <p>The firm pairs established hands-on trade experience in plastering, painting and finishing with rigorous project management — so the structure is sound, the services are right, and the final finish is the part people remember.</p>
+            <p>The firm pairs established hands-on trade experience in plastering, painting and finishing with rigorous project management, so the structure is sound, the services are right, and the final finish is the part people remember.</p>
             <p>From our base in Harefield we work across the Chilterns, Hertfordshire, Berkshire, the west London suburbs and prime central London, on everything from single-storey extensions to whole-house renovations and basement conversions.</p>
           </div>
         </div>

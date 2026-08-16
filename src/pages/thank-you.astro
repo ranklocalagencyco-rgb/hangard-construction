@@ -1,0 +1,75 @@
+---
+/**
+ * Post-submission landing page. FormSubmit redirects here (`_next`) after a
+ * successful enquiry from any form on the site. noindex + excluded from the sitemap.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/Container.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../lib/site";
+
+const next = [
+  { t: "We read it today", b: "Enquiries land straight with the team, not a call centre. Expect a reply on the same working day where we can, and always within one." },
+  { t: "A quick call to understand the brief", b: "We'll ring to talk through what you're planning, timescales and budget, and answer any early questions." },
+  { t: "Site visit and a written quote", b: "Where the project suits, we'll arrange a survey and follow up with a clear, itemised quote, with no obligation at any stage." },
+];
+---
+<BaseLayout
+  title="Thank you, enquiry received | Hangard Construction"
+  description="Your enquiry has been sent to Hangard Construction. We'll be in touch within one working day."
+  noindex
+>
+  <header class="pt-32 pb-12 md:pb-16 bg-bone border-b border-stone">
+    <Container>
+      <div class="max-w-3xl">
+        <Eyebrow class="mb-5">Enquiry received</Eyebrow>
+        <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-ink mb-5" style="text-wrap:balance">Thank you, we've got your details.</h1>
+        <p class="font-body text-body-lg text-slate max-w-xl">Your enquiry is on its way to the team. We'll be in touch within one working day, Mon–Sat.</p>
+      </div>
+    </Container>
+  </header>
+
+  <section class="py-14 md:py-24">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-12 items-start">
+        <div class="lg:col-span-7">
+          <Eyebrow class="mb-4">What happens next</Eyebrow>
+          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-8">Three simple steps.</h2>
+          <ol class="space-y-7">
+            {next.map((n, i) => (
+              <li class="flex gap-5">
+                <span class="font-heading text-headline-sm text-brass-deep shrink-0 w-8">0{i + 1}</span>
+                <div>
+                  <h3 class="font-heading text-headline-sm font-semibold text-ink mb-2">{n.t}</h3>
+                  <p class="font-body text-body-md text-slate max-w-lg">{n.b}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+          <div class="border border-stone bg-surface p-8 space-y-7">
+            <div>
+              <h2 class="font-eyebrow text-eyebrow uppercase text-brass-deep mb-3">In a hurry?</h2>
+              <a href={`tel:${site.phoneHref}`} class="font-heading text-headline-sm text-ink hover:text-brass transition-colors">{site.phoneDisplay}</a>
+              <p class="font-caption text-caption text-slate mt-1">{site.hours}</p>
+            </div>
+            <div class="border-t border-stone pt-6">
+              <h2 class="font-eyebrow text-eyebrow uppercase text-brass-deep mb-3">While you wait</h2>
+              <ul class="space-y-3">
+                <li><a href="/services" class="inline-flex items-center gap-2 font-body text-body-md text-ink hover:text-brass transition-colors"><Icon name="arrow_forward" class="text-brass text-lg" />Browse our services</a></li>
+                <li><a href="/blog" class="inline-flex items-center gap-2 font-body text-body-md text-ink hover:text-brass transition-colors"><Icon name="arrow_forward" class="text-brass text-lg" />Read the Journal</a></li>
+                <li><a href="/about" class="inline-flex items-center gap-2 font-body text-body-md text-ink hover:text-brass transition-colors"><Icon name="arrow_forward" class="text-brass text-lg" />How we work</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-14">
+        <Button href="/" variant="outline-ink">Back to the homepage</Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -13,6 +13,7 @@ import ServiceGrid from "./ServiceGrid.astro";
 import FAQList from "./FAQList.astro";
 import RelatedGuides from "./RelatedGuides.astro";
 import CTASection from "./CTASection.astro";
+import HeroForm from "./HeroForm.astro";
 
 interface Props {
   area: Area;
@@ -37,13 +38,18 @@ const [galA, galB, galC] = area.galleryImages;
         <a href="/service-areas" class="hover:text-brass">Areas</a> <span class="mx-2">/</span>
         <span class="text-bone/80">{area.name}</span>
       </nav>
-      <div class="max-w-3xl pt-8 pb-20 md:pb-28">
-        <Eyebrow dark class="mb-5">Service area</Eyebrow>
-        <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{area.h1}</h1>
-        <p class="font-body text-body-lg text-bone/80 max-w-2xl">{area.lead}</p>
-        <div class="mt-9 flex flex-col sm:flex-row gap-4">
-          <Button href="/contact" variant="brass">Get a quote in {area.name}</Button>
-          <Button href="#services" variant="outline-bone">Our services</Button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+        <div class="lg:col-span-7">
+          <Eyebrow dark class="mb-5">Service area</Eyebrow>
+          <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{area.h1}</h1>
+          <p class="font-body text-body-lg text-bone/80 max-w-2xl">{area.lead}</p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-4">
+            <Button href="#hf-form" variant="brass">Get a quote in {area.name}</Button>
+            <Button href="#services" variant="outline-bone">Our services</Button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <HeroForm context={area.name} heading={`Get a free quote in ${area.name}`} />
         </div>
       </div>
     </Container>
@@ -83,7 +89,7 @@ const [galA, galB, galC] = area.galleryImages;
     <div class="max-w-2xl mb-12">
       <Eyebrow class="mb-4">Local knowledge</Eyebrow>
       <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Building in {area.name}</h2>
-      <p class="font-body text-body-md text-slate mt-4">We tailor every project to the homes, ground and planning context of {area.name} — here's what that means in practice.</p>
+      <p class="font-body text-body-md text-slate mt-4">We tailor every project to the homes, ground and planning context of {area.name}. Here's what that means in practice.</p>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {area.localKnowledge.map((card) => (
@@ -110,7 +116,7 @@ const [galA, galB, galC] = area.galleryImages;
       <div class="lg:col-span-5">
         <Eyebrow dark class="mb-4">Why Hangard</Eyebrow>
         <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold mb-6">Why {area.name} homeowners choose us</h2>
-        <p class="font-body text-body-md text-bone/65 max-w-md">What sets us apart in {area.name} isn't a sales pitch — it's knowing the homes, the ground and the planning here, and building accordingly.</p>
+        <p class="font-body text-body-md text-bone/65 max-w-md">What sets us apart in {area.name} isn't a sales pitch. It's knowing the homes, the ground and the planning here, and building accordingly.</p>
       </div>
       <div class="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
         {area.whyUs.map((w) => (

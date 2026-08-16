@@ -6,7 +6,7 @@ export const site = {
   tagline: "Built around you. Finished to perfection.",
   description:
     "Premium construction and renovation across West London, the Chilterns and prime central London. Built around you. Finished to perfection.",
-  // Canonical/base URL — drives canonical tags, OG/Twitter image, schema, sitemap, robots, llms.
+  // Canonical/base URL. Drives canonical tags, OG/Twitter image, schema, sitemap, robots, llms.
   url: "https://hg-construction.co.uk",
   phoneDisplay: "07734 903439",
   phoneHref: "+447734903439",
@@ -14,7 +14,7 @@ export const site = {
   phoneNote: "",
   email: "hello@hg-construction.co.uk",
   addressLines: ["Hangard Construction", "3 Anderson Close, Harefield", "Uxbridge, UB9 6HF"],
-  /** structured NAP — keep byte-identical to the Google Business Profile */
+  /** structured NAP, keep byte-identical to the Google Business Profile */
   address: {
     street: "3 Anderson Close",
     locality: "Harefield",

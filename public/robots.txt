@@ -1,4 +1,4 @@
-# Hangard Construction — robots.txt
+# Hangard Construction robots.txt
 # Strategy: maximum crawl access for all search and AI bots.
 
 User-agent: *

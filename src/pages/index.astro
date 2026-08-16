@@ -6,8 +6,11 @@ import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import ServiceGrid from "../components/ServiceGrid.astro";
 import CTASection from "../components/CTASection.astro";
+import HeroForm from "../components/HeroForm.astro";
+import FormSubmitFields from "../components/FormSubmitFields.astro";
 import { projectImage } from "../lib/images";
 import { areaHref, site } from "../lib/site";
+import { formSubmit } from "../lib/forms";
 import { getService } from "../data/services";
 import { areasByRegion } from "../data/areas";
 import { homeGraph } from "../lib/schema";
@@ -49,20 +52,25 @@ const labelClass =
   <meta slot="head" name="msvalidate.01" content="D7B1A43A1F88DD9D6B52B7C3F0100798" />
 
   <!-- Hero -->
-  <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[600px] md:h-[88vh] md:max-h-[820px]">
+  <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px]">
     <div class="absolute inset-0 z-0">
-      <Image src={projectImage("p16.png")} alt="Hangard Construction — recent project" width={1920} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+      <Image src={projectImage("p16.png")} alt="Recent Hangard Construction project" width={1920} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
     </div>
     <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.94) 0%, rgba(22,29,36,.72) 32%, rgba(22,29,36,.45) 65%, rgba(22,29,36,.28) 100%)"></div>
-    <div class="relative z-20 w-full pb-16 md:pb-24 pt-28 md:pt-32">
+    <div class="relative z-20 w-full pb-12 md:pb-16 pt-28 md:pt-32">
       <Container>
-        <div class="max-w-3xl" style="text-shadow:0 2px 16px rgba(22,29,36,.9)">
-          <Eyebrow dark class="mb-5">Construction & Renovation · West London</Eyebrow>
-          <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-bone mb-6" style="text-wrap:balance">Crafting exceptional homes across West London.</h1>
-          <p class="font-body text-body-lg text-bone/85 mb-9 max-w-xl">Bespoke extensions, loft conversions and full renovations — designed, engineered and built by one accountable team, finished to an exacting standard.</p>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <Button href="/contact" variant="brass" class="h-[54px]">Start your project</Button>
-            <Button href="/services" variant="outline-bone" class="h-[54px]">View our services</Button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
+          <div class="lg:col-span-7" style="text-shadow:0 2px 16px rgba(22,29,36,.9)">
+            <Eyebrow dark class="mb-5">Construction & Renovation · West London</Eyebrow>
+            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-bone mb-6" style="text-wrap:balance">Crafting exceptional homes across West London.</h1>
+            <p class="font-body text-body-lg text-bone/85 mb-9 max-w-xl">Bespoke extensions, loft conversions and full renovations, designed, engineered and built by one accountable team and finished to an exacting standard.</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <Button href="/services" variant="brass" class="h-[54px]">View our services</Button>
+              <Button href="/about" variant="outline-bone" class="h-[54px]">How we work</Button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <HeroForm context="Homepage" heading="Start your project" intro="Tell us a little about your home and your plans. We'll arrange a site visit and a clear, written quote." />
           </div>
         </div>
       </Container>
@@ -91,7 +99,7 @@ const labelClass =
       <div class="max-w-2xl mb-14">
         <Eyebrow class="mb-4">Our expertise</Eyebrow>
         <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-5">From a single extension to a whole-house transformation.</h2>
-        <p class="font-body text-body-md text-slate">Twelve specialist trades under one roof, managed end to end — so the structure, the services and the finish all answer to the same standard.</p>
+        <p class="font-body text-body-md text-slate">Twelve specialist trades under one roof, managed end to end, so the structure, the services and the finish all answer to the same standard.</p>
       </div>
       <ServiceGrid services={featured} />
       <div class="mt-12 text-center">
@@ -100,7 +108,7 @@ const labelClass =
     </Container>
   </section>
 
-  <CTASection heading="Ready to start your project?" body="Tell us about your home and your plans — we'll arrange a site visit and a clear, written quote." />
+  <CTASection heading="Ready to start your project?" body="Tell us about your home and your plans. We'll arrange a site visit and a clear, written quote." />
 
   <!-- Philosophy -->
   <section class="py-14 md:py-24 bg-surface-low border-y border-stone">
@@ -110,7 +118,7 @@ const labelClass =
           <Eyebrow class="mb-4">Our philosophy</Eyebrow>
           <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-8">Crafted. Assured. Refined.</h2>
           <blockquote class="font-heading text-headline-md italic text-ink/85 border-l-2 border-brass pl-6 mb-8">"We approach every build with the discipline of an architect and the precision of a master craftsman."</blockquote>
-          <p class="font-body text-body-md text-slate mb-8 max-w-md">Hangard Construction bridges the gap between ambitious design and flawless execution. We manage complex structural works with rigorous attention to detail — keeping you informed at every stage and your home protected throughout.</p>
+          <p class="font-body text-body-md text-slate mb-8 max-w-md">Hangard Construction bridges the gap between ambitious design and flawless execution. We manage complex structural works with rigorous attention to detail, keeping you informed at every stage and your home protected throughout.</p>
           <Button href="/about" variant="outline-ink">Read our approach</Button>
         </div>
         <div class="lg:col-span-6 lg:col-start-7 relative">
@@ -188,33 +196,35 @@ const labelClass =
         <div class="lg:col-span-5">
           <Eyebrow class="mb-4">Request a callback</Eyebrow>
           <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-5">Prefer that we call you?</h2>
-          <p class="font-body text-body-md text-slate mb-6 max-w-md">Leave your name and number and we'll ring you back — usually the same working day. Mon–Sat, 8am–6pm.</p>
+          <p class="font-body text-body-md text-slate mb-6 max-w-md">Leave your name and number and we'll ring you back, usually the same working day. Mon–Sat, 8am–6pm.</p>
           <p class="font-body text-body-md text-slate">Or call us now on <a href={`tel:${site.phoneHref}`} class="text-brass-deep underline underline-offset-2 hover:text-ink transition-colors">{site.phoneDisplay}</a>.</p>
         </div>
 
         <div class="lg:col-span-6 lg:col-start-7">
-          <!-- WebMCP declarative tool — lets AI agents request a callback.
-               Deliberately no `toolautosubmit`: this hands off to /contact with the
-               fields prefilled, and the customer presses "Send enquiry" there. -->
+          <!-- Posts to FormSubmit (src/lib/forms.ts), which emails the request to the
+               inbox and redirects to /thank-you.
+               WebMCP declarative tool. Lets AI agents request a callback.
+               Deliberately no `toolautosubmit`: the customer presses "Request callback". -->
           <form
             id="callback-form"
-            action="/contact"
-            method="get"
+            action={formSubmit.action}
+            method="post"
             toolname="request_callback"
-            tooldescription="Ask Hangard Construction, premium builders in Harefield and West London, to call the customer back about a building project. This opens their full enquiry form with the details already filled in. It does not send anything — the customer completes the enquiry themselves."
+            tooldescription="Ask Hangard Construction, premium builders in Harefield and West London, to call the customer back about a building project. Fill in the customer's name and phone number. Nothing is sent automatically. The customer reviews the form and presses Request callback themselves."
             class="border border-stone bg-surface p-7 md:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
+            <FormSubmitFields subject="Callback request from hg-construction.co.uk" id="cb" />
             <div class="sm:col-span-1">
               <label class={labelClass} for="cb-name">Full name</label>
-              <input id="cb-name" name="name" required class={inputClass} placeholder="Jane Smith" toolparamdescription="The customer's full name." />
+              <input id="cb-name" name="name" required autocomplete="name" class={inputClass} placeholder="Jane Smith" toolparamdescription="The customer's full name." />
             </div>
             <div class="sm:col-span-1">
               <label class={labelClass} for="cb-phone">Phone</label>
-              <input id="cb-phone" name="phone" type="tel" required class={inputClass} placeholder="07000 000000" toolparamdescription="The phone number to call the customer back on." />
+              <input id="cb-phone" name="phone" type="tel" required autocomplete="tel" class={inputClass} placeholder="07000 000000" toolparamdescription="The phone number to call the customer back on." />
             </div>
             <div class="sm:col-span-2">
               <label class={labelClass} for="cb-area">Postcode / area</label>
-              <input id="cb-area" name="area" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'. Optional." />
+              <input id="cb-area" name="area" autocomplete="postal-code" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'. Optional." />
             </div>
             <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <button type="submit" class="inline-flex items-center justify-center h-[54px] px-9 bg-black text-bone font-label text-label uppercase hover:bg-graphite hover:-translate-y-0.5 transition-all duration-300">Request callback</button>
@@ -225,27 +235,4 @@ const labelClass =
       </div>
     </Container>
   </section>
-
-  <script is:inline>
-    // Hand the callback fields to /contact via sessionStorage rather than the
-    // querystring, so a name and phone number never land in the address bar or
-    // the server access log. Falls back to the form's native GET if storage is
-    // unavailable (private mode, storage disabled) — webmcp.js reads both.
-    (() => {
-      const form = document.getElementById("callback-form");
-      if (!form) return;
-      form.addEventListener("submit", (event) => {
-        let stored = false;
-        try {
-          const data = Object.fromEntries(new FormData(form).entries());
-          sessionStorage.setItem("hg:quote-prefill", JSON.stringify(data));
-          stored = true;
-        } catch (_) {}
-        if (stored) {
-          event.preventDefault();
-          location.assign("/contact");
-        }
-      });
-    })();
-  </script>
 </BaseLayout>

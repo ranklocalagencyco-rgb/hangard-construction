@@ -7,7 +7,12 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://hg-construction.co.uk',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Post-submission landing page — noindex'd, no reason to advertise it.
+      filter: (page) => !page.includes('/thank-you'),
+    }),
+  ],
   build: {
     // The single shared stylesheet blocked first render and, because the
     // @font-face rules live inside it, delayed font discovery until it parsed.

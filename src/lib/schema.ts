@@ -70,19 +70,19 @@ const serviceSchema: Record<
   "installations/kitchens": {
     serviceType: "Kitchen Fitting & Installation",
     description:
-      "Full kitchen design, supply and installation — bespoke and fitted kitchens, worktops, plumbing, electrics and tiling.",
+      "Full kitchen design, supply and installation, including bespoke and fitted kitchens, worktops, plumbing, electrics and tiling.",
     areaServed: ["Watford", "Uxbridge", "Amersham", "Harefield", "Ruislip"],
   },
   "installations/bathrooms": {
     serviceType: "Bathroom Fitting & Installation",
     description:
-      "Full bathroom design and installation — en-suites, wet rooms, walk-in showers, tiling, plumbing and underfloor heating.",
+      "Full bathroom design and installation, including en-suites, wet rooms, walk-in showers, tiling, plumbing and underfloor heating.",
     areaServed: ["Watford", "Uxbridge", "Pinner", "Harefield", "Ruislip"],
   },
   "installations/electrical": {
     serviceType: "Electrical Services",
     description:
-      "Domestic and commercial electricians — full and partial rewires, consumer-unit (fuse board) upgrades, EV charger installation, fault-finding, EICR testing and emergency call-outs across West London and the Home Counties.",
+      "Domestic and commercial electricians for full and partial rewires, consumer-unit (fuse board) upgrades, EV charger installation, fault-finding, EICR testing and emergency call-outs across West London and the Home Counties.",
     areaServed: ["Watford", "Ealing", "Richmond", "Uxbridge", "Windsor", "Amersham", "Harefield"],
   },
   "installations/plumbing-heating": {
@@ -311,7 +311,7 @@ export function blogIndexGraph(
       "@type": "Blog",
       "@id": `${ORIGIN}/blog#blog`,
       url: abs("/blog"),
-      name: `Journal — ${site.name}`,
+      name: `${site.name} Journal`,
       description:
         "Expert advice on extensions, renovations, planning and premium home improvement across West London and the Home Counties.",
       isPartOf: ref(SITE_ID),

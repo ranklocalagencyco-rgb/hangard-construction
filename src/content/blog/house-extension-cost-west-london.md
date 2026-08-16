@@ -1,7 +1,7 @@
 ---
 title: "How Much Does a House Extension Cost in West London? (2026 Guide)"
 seoTitle: "House Extension Cost in West London (2026 Guide)"
-description: "What a house extension really costs in West London in 2026 — the price drivers, the extras people forget, and when you need planning permission."
+description: "What a house extension really costs in West London in 2026, including the price drivers, the extras people forget, and when you need planning permission."
 category: "Extensions"
 pubDate: 2026-05-12
 readTime: "8 min"
@@ -31,9 +31,9 @@ Four things, mostly. Size and the number of storeys come first: a double-storey 
 | Extension type | Guide £/m² | Typical project total |
 |---|---|---|
 | Single-storey rear | £2,500–£3,500 | £55k–£90k (≈20–25 m²) |
-| Side-return | — | £55k–£95k |
+| Side-return | Priced per project | £55k–£95k |
 | Double-storey | £2,200–£3,200 | £90k–£150k+ |
-| Wrap-around | — | £80k–£140k+ |
+| Wrap-around | Priced per project | £80k–£140k+ |
 
 Treat these as starting points, not quotes. Prime-central and heritage addresses sit above them; a simple suburban build can come in below.
 

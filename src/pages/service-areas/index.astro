@@ -5,14 +5,15 @@ import Container from "../../components/Container.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Icon from "../../components/Icon.astro";
 import CTASection from "../../components/CTASection.astro";
+import HeroForm from "../../components/HeroForm.astro";
 import { projectImage } from "../../lib/images";
 import { areaHref } from "../../lib/site";
 import { areasByRegion } from "../../data/areas";
 import { areasHubGraph } from "../../lib/schema";
 ---
 <BaseLayout
-  title="Areas We Cover — West London & Home Counties | Hangard"
-  description="We cover West London, the Chilterns, Hertfordshire, Berkshire & prime central London — 36 towns & boroughs from our Harefield base. Find your area."
+  title="Areas We Cover in West London & the Home Counties | Hangard"
+  description="We cover West London, the Chilterns, Hertfordshire, Berkshire & prime central London, 36 towns & boroughs from our Harefield base. Find your area."
   jsonLd={areasHubGraph()}
 >
   <header class="relative pt-20 bg-black text-bone overflow-hidden">
@@ -26,10 +27,15 @@ import { areasHubGraph } from "../../lib/schema";
           <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
           <span class="text-bone/80">Service Areas</span>
         </nav>
-        <div class="max-w-3xl pt-8 pb-20 md:pb-28">
-          <Eyebrow dark class="mb-5">Areas we cover</Eyebrow>
-          <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Builders across West London & the Home Counties</h1>
-          <p class="font-body text-body-lg text-bone/80 max-w-xl">Based in Harefield, we work across the Chilterns, Hertfordshire, Berkshire, the west London suburbs and prime central London. Find your area below.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+          <div class="lg:col-span-7">
+            <Eyebrow dark class="mb-5">Areas we cover</Eyebrow>
+            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Builders across West London & the Home Counties</h1>
+            <p class="font-body text-body-lg text-bone/80 max-w-xl">Based in Harefield, we work across the Chilterns, Hertfordshire, Berkshire, the west London suburbs and prime central London. Find your area below.</p>
+          </div>
+          <div class="lg:col-span-5 lg:col-start-8">
+            <HeroForm context="Service areas" intro="Tell us where you are and what you're planning. We'll confirm we cover you and be in touch within one working day." />
+          </div>
         </div>
       </Container>
     </div>

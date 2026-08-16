@@ -1,9 +1,9 @@
 /**
- * WebMCP — exposes Hangard Construction's key actions to AI agents.
+ * WebMCP. Exposes Hangard Construction's key actions to AI agents.
  *
  * This MUST stay an external .js file: the Chrome origin-trial token below is a
  * third-party token, and Chrome only honours those when they are injected from
- * an external script — not from a meta tag, an inline script, or an HTTP header.
+ * an external script, not from a meta tag, an inline script, or an HTTP header.
  *
  * Origin trial: WebMCP, Chrome 149–156, expires 17 Nov 2026.
  * API: document.modelContext.registerTool() (navigator.modelContext is deprecated
@@ -26,7 +26,7 @@
   const COMPANY = {
     name: "Hangard Construction",
     summary:
-      "Premium construction and renovation main contractor. Extensions, loft and basement conversions, renovations, roofing, kitchens, bathrooms, electrical, plumbing, maintenance and landscaping — managed end to end by one accountable team.",
+      "Premium construction and renovation main contractor. Extensions, loft and basement conversions, renovations, roofing, kitchens, bathrooms, electrical, plumbing, maintenance and landscaping, managed end to end by one accountable team.",
     phone: "07734 903439",
     email: "hello@hg-construction.co.uk",
     address: "3 Anderson Close, Harefield, Uxbridge, UB9 6HF",
@@ -142,8 +142,8 @@
   }
 
   // Apply a prefill queued before navigating to /contact. Two sources: the
-  // homepage callback form stashes fields in sessionStorage, but falls back to a
-  // native GET when storage is unavailable, so read the querystring too.
+  // start_quote_request tool stashes fields in sessionStorage when called from
+  // another page, and links may pass them in the querystring, so read both.
   try {
     if (onContactPage()) {
       const data = {};
@@ -216,7 +216,7 @@
           query: area,
           suggestions: near.slice(0, 5),
           allAreasUrl: `${SITE}/service-areas`,
-          note: "Not listed as a named area. Hangard Construction still works across West London, Hertfordshire, Buckinghamshire, Berkshire and prime central London — contact them to confirm.",
+          note: "Not listed as a named area. Hangard Construction still works across West London, Hertfordshire, Buckinghamshire, Berkshire and prime central London, so contact them to confirm.",
         });
       },
     },
@@ -231,7 +231,7 @@
     {
       name: "start_quote_request",
       description:
-        "Start a free, no-obligation quote request. Opens Hangard Construction's contact form and fills in the customer's details. This does NOT send anything — the person must review the form and submit it themselves.",
+        "Start a free, no-obligation quote request. Opens Hangard Construction's contact form and fills in the customer's details. This does NOT send anything. The person must review the form and submit it themselves.",
       inputSchema: {
         type: "object",
         properties: {
@@ -266,13 +266,13 @@
         };
         if (onContactPage()) {
           const n = fillContactForm(data);
-          return `Filled ${n} field(s) on the contact form. Nothing has been sent — review the details and press "Send enquiry" to submit.`;
+          return `Filled ${n} field(s) on the contact form. Nothing has been sent. Review the details and press "Send enquiry" to submit.`;
         }
         try {
           sessionStorage.setItem(PREFILL_KEY, JSON.stringify(data));
         } catch (_) {}
         location.assign("/contact");
-        return 'Opening the contact form with the details filled in. Nothing has been sent — review them and press "Send enquiry" to submit.';
+        return 'Opening the contact form with the details filled in. Nothing has been sent. Review them and press "Send enquiry" to submit.';
       },
     },
   ];
@@ -290,7 +290,7 @@
       await new Promise((r) => setTimeout(r, 0));
       mc = getModelContext();
     }
-    if (!mc || typeof mc.registerTool !== "function") return; // Not supported — no-op.
+    if (!mc || typeof mc.registerTool !== "function") return; // Not supported, no-op.
 
     for (const tool of TOOLS) {
       try {

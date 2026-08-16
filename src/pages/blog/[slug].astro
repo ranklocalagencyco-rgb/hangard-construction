@@ -10,6 +10,7 @@ import Icon from "../../components/Icon.astro";
 import CTASection from "../../components/CTASection.astro";
 import FAQList from "../../components/FAQList.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
+import HeroForm from "../../components/HeroForm.astro";
 import { projectImage } from "../../lib/images";
 import { site } from "../../lib/site";
 import { postGraph } from "../../lib/schema";
@@ -56,15 +57,20 @@ const graph = postGraph({
         <a href="/blog" class="hover:text-brass">Journal</a> <span class="mx-2" aria-hidden="true">/</span>
         <span class="text-ink">{d.title}</span>
       </nav>
-      <div class="max-w-3xl">
-        <Eyebrow class="mb-5">{d.category}</Eyebrow>
-        <h1 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6" style="text-wrap:balance">{d.title}</h1>
-        <div class="flex flex-wrap items-center gap-3 font-caption text-caption text-slate">
-          <span>By {d.author}</span>
-          <span class="w-1 h-1 rounded-full bg-brass" aria-hidden="true"></span>
-          <time datetime={ymd(d.pubDate)}>{dateStr}</time>
-          <span class="w-1 h-1 rounded-full bg-brass" aria-hidden="true"></span>
-          <span>{d.readTime} read</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center">
+        <div class="lg:col-span-7">
+          <Eyebrow class="mb-5">{d.category}</Eyebrow>
+          <h1 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6" style="text-wrap:balance">{d.title}</h1>
+          <div class="flex flex-wrap items-center gap-3 font-caption text-caption text-slate">
+            <span>By {d.author}</span>
+            <span class="w-1 h-1 rounded-full bg-brass" aria-hidden="true"></span>
+            <time datetime={ymd(d.pubDate)}>{dateStr}</time>
+            <span class="w-1 h-1 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>{d.readTime} read</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <HeroForm context={`Journal, ${d.category}`} intro="Planning something similar? Tell us about it and we'll be in touch within one working day." />
         </div>
       </div>
     </Container>
@@ -92,7 +98,7 @@ const graph = postGraph({
         </div>
         <div>
           <span class="font-eyebrow text-eyebrow uppercase text-brass-deep block mb-2">Written by the Hangard Construction team</span>
-          <p class="font-body text-body-md text-slate mb-4">Hangard Construction designs, builds and renovates homes across West London, the Chilterns and prime central London — extensions, loft and basement conversions, kitchens, bathrooms and full renovations, managed end to end from our Harefield base.</p>
+          <p class="font-body text-body-md text-slate mb-4">Hangard Construction designs, builds and renovates homes across West London, the Chilterns and prime central London. Extensions, loft and basement conversions, kitchens, bathrooms and full renovations, managed end to end from our Harefield base.</p>
           <a href="/about" class="inline-flex items-center text-label uppercase text-brass-deep hover:text-bronze font-label">About the firm<Icon name="arrow_forward" class="text-lg ml-1" /></a>
         </div>
       </div>

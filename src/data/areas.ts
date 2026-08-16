@@ -20,12 +20,12 @@ function buildFaqs(m: AreaMeta): FAQ[] {
     {
       q: `Are you local to ${m.name} and where are you based?`,
       a: isHQ
-        ? `Yes — Harefield is our home town and where our office is. We cover Harefield and the surrounding area as standard.`
+        ? `Yes. Harefield is our home town and where our office is. We cover Harefield and the surrounding area as standard.`
         : `We're based in Harefield, within easy reach of ${m.name}. We cover ${m.name} and the surrounding area as standard.`,
     },
     {
       q: `Do you handle planning applications with ${m.council}?`,
-      a: `Yes — we prepare and manage planning and building-regulations applications with ${m.council} on your behalf, as part of our design-and-build service.`,
+      a: `Yes. We prepare and manage planning and building-regulations applications with ${m.council} on your behalf, as part of our design-and-build service.`,
     },
     {
       q: `Can you share references from recent ${m.name} projects?`,
@@ -43,11 +43,11 @@ function toArea(m: AreaMeta): Area {
     region: m.region,
     council: m.council,
     metaTitle: `Builders in ${m.name} | Hangard Construction`,
-    metaDescription: `Builders in ${m.name} — extensions, loft & basement conversions, renovations, kitchens & bathrooms, managed end to end from Harefield. Free quotes.`,
+    metaDescription: `Builders in ${m.name} for extensions, loft & basement conversions, renovations, kitchens & bathrooms, managed end to end from Harefield. Free quotes.`,
     h1: isHQ
       ? `Builders & Renovation in Harefield (Our Home Town)`
       : `Builders & Renovation in ${m.name}`,
-    lead: `Premium construction and renovation in ${m.name} — extensions, loft and basement conversions, kitchens, bathrooms and full refurbishments, managed end to end from our Harefield base.`,
+    lead: `Premium construction and renovation in ${m.name}. Extensions, loft and basement conversions, kitchens, bathrooms and full refurbishments, managed end to end from our Harefield base.`,
     heroImage: m.heroImage,
     overviewImage: { src: m.overviewImage, alt: `Recent project in ${m.name}` },
     intro: n.intro,
