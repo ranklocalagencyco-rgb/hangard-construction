@@ -10,6 +10,6 @@ export function getStaticPaths() {
 }
 const { area } = Astro.props as { area: Area };
 ---
-<BaseLayout title={area.metaTitle} description={area.metaDescription} jsonLd={areaGraph(area)}>
+<BaseLayout title={area.metaTitle} description={area.metaDescription} jsonLd={areaGraph(area)} enquiry={`building work in ${area.name}`}>
   <AreaDetail area={area} />
 </BaseLayout>

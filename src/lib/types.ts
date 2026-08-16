@@ -21,6 +21,8 @@ export interface Service {
   slug: string;
   silo: Silo;
   navLabel: string;
+  /** how a customer would describe the job, following "I'm enquiring about", e.g. "a loft conversion" (WhatsApp pre-fill) */
+  enquiry: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;

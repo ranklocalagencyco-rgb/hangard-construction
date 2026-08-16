@@ -6,6 +6,7 @@ export const services: Service[] = [
     slug: "extensions",
     silo: "services",
     navLabel: "House Extensions",
+    enquiry: "a house extension",
     metaTitle:
       "House Extensions in Harefield & West London | Single, Double-Storey & Wrap-Around | Hangard",
     metaDescription:
@@ -57,6 +58,7 @@ export const services: Service[] = [
     slug: "renovations",
     silo: "services",
     navLabel: "Home Renovations",
+    enquiry: "a home renovation",
     metaTitle:
       "Home Renovations & Refurbishments in Harefield & West London | Period & Full-House | Hangard",
     metaDescription:
@@ -108,6 +110,7 @@ export const services: Service[] = [
     slug: "basement-conversions",
     silo: "services",
     navLabel: "Basement Conversions",
+    enquiry: "a basement conversion",
     metaTitle:
       "Basement Conversions in Harefield, Kensington & Prime London | Excavation & Underpinning | Hangard",
     metaDescription:
@@ -158,6 +161,7 @@ export const services: Service[] = [
     slug: "loft-conversions",
     silo: "services",
     navLabel: "Loft Conversions",
+    enquiry: "a loft conversion",
     metaTitle:
       "Loft Conversions in West London | Dormer, Hip-to-Gable, L-Shaped & Mansard | Hangard",
     metaDescription:
@@ -209,6 +213,7 @@ export const services: Service[] = [
     slug: "roofing",
     silo: "services",
     navLabel: "Roofing Services",
+    enquiry: "roofing work",
     metaTitle:
       "Roofing Services in Harefield & West London | New Roofs, Flat Roofs & Repairs | Hangard",
     metaDescription:
@@ -261,6 +266,7 @@ export const services: Service[] = [
     slug: "kitchens",
     silo: "installations",
     navLabel: "Kitchen Fitters",
+    enquiry: "a new kitchen",
     metaTitle:
       "Kitchen Fitters in Harefield & West London | Design, Supply & Installation | Hangard",
     metaDescription:
@@ -309,6 +315,7 @@ export const services: Service[] = [
     slug: "bathrooms",
     silo: "installations",
     navLabel: "Bathroom Fitters",
+    enquiry: "a new bathroom",
     metaTitle:
       "Bathroom Fitters in Harefield & West London | Bathrooms, En-Suites & Wet Rooms | Hangard",
     metaDescription:
@@ -357,6 +364,7 @@ export const services: Service[] = [
     slug: "electrical",
     silo: "installations",
     navLabel: "Electricians",
+    enquiry: "electrical work",
     metaTitle:
       "Electricians in Harefield & West London | Rewires, Consumer Units & EV Chargers | Hangard",
     metaDescription:
@@ -408,6 +416,7 @@ export const services: Service[] = [
     slug: "plumbing-heating",
     silo: "installations",
     navLabel: "Plumbing & Heating",
+    enquiry: "plumbing and heating work",
     metaTitle:
       "Plumbing & Heating in Harefield & West London | Boilers, Central Heating & Repairs | Hangard",
     metaDescription:
@@ -456,6 +465,7 @@ export const services: Service[] = [
     slug: "property-maintenance",
     silo: "maintenance",
     navLabel: "Property Maintenance",
+    enquiry: "property maintenance",
     metaTitle:
       "Property Maintenance in Harefield, Central & West London | Landlords & Prime Property | Hangard",
     metaDescription:
@@ -504,6 +514,7 @@ export const services: Service[] = [
     slug: "patios-driveways",
     silo: "maintenance",
     navLabel: "Driveways & Patios",
+    enquiry: "a driveway or patio",
     metaTitle:
       "Driveways & Patios in Harefield & West London | Block Paving & Resin | Hangard",
     metaDescription:
@@ -553,6 +564,7 @@ export const services: Service[] = [
     slug: "landscaping",
     silo: "maintenance",
     navLabel: "Landscaping",
+    enquiry: "landscaping",
     metaTitle:
       "Landscaping & Garden Design in Harefield & West London | Design & Build | Hangard",
     metaDescription:
