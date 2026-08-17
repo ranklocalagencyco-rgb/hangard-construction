@@ -26,14 +26,14 @@ const {
 const subject = context ? `Quote request (${context})` : "Quote request from hg-construction.co.uk";
 const id = "hf";
 const inputClass =
-  "w-full h-12 px-3.5 bg-surface border border-stone text-ink text-[15px] placeholder:text-slate/55 focus:border-ink focus:ring-2 focus:ring-brass outline-none transition";
-const labelClass = "block font-caption text-[12px] leading-4 uppercase tracking-[0.05em] text-slate mb-1.5";
+  "w-full h-12 px-3.5 rounded-md bg-surface border border-stone text-ink text-[15px] placeholder:text-slate/55 focus:border-ink focus:ring-2 focus:ring-brass outline-none transition";
+const labelClass = "block font-caption text-[12px] leading-4 uppercase tracking-[0.05em] text-ink mb-1.5";
 ---
-<div class:list={["bg-surface border border-stone border-t-2 border-t-brass shadow-[0_18px_40px_rgba(22,29,36,.18)] p-6 md:p-7", className]}>
+<div class:list={["bg-surface/50 backdrop-blur-md border border-white/60 border-t-2 border-t-brass rounded-lg shadow-[0_18px_40px_rgba(22,29,36,.18)] p-6 md:p-7", className]}>
   <div class="mb-5">
     <span class="font-eyebrow text-eyebrow uppercase text-brass-deep block mb-2">Free, no-obligation</span>
     <h2 class="font-heading text-headline-sm font-semibold text-ink">{heading}</h2>
-    <p class="font-body text-[15px] leading-6 text-slate mt-1.5">{intro}</p>
+    <p class="font-body text-[15px] leading-6 text-ink/90 mt-1.5">{intro}</p>
   </div>
 
   <form
@@ -64,11 +64,11 @@ const labelClass = "block font-caption text-[12px] leading-4 uppercase tracking-
     </div>
     <div class="sm:col-span-2">
       <label class={labelClass} for={`${id}-msg`}>Your project</label>
-      <textarea id={`${id}-msg`} name="message" rows="2" class="w-full px-3.5 py-2.5 bg-surface border border-stone text-ink text-[15px] leading-6 placeholder:text-slate/55 focus:border-ink focus:ring-2 focus:ring-brass outline-none transition resize-y" placeholder="A line or two on what you're planning." toolparamdescription="A line or two on the project, covering what they're planning and rough timescale or budget if known. Optional."></textarea>
+      <textarea id={`${id}-msg`} name="message" rows="2" class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-stone text-ink text-[15px] leading-6 placeholder:text-slate/55 focus:border-ink focus:ring-2 focus:ring-brass outline-none transition resize-y" placeholder="A line or two on what you're planning." toolparamdescription="A line or two on the project, covering what they're planning and rough timescale or budget if known. Optional."></textarea>
     </div>
     <div class="sm:col-span-2 pt-1">
-      <button type="submit" class="w-full inline-flex items-center justify-center h-[52px] px-8 bg-black text-bone font-label text-label uppercase hover:bg-graphite transition-colors duration-300">Request a free quote</button>
-      <p class="font-caption text-[12px] leading-4 text-slate mt-3 text-center">No obligation. We never share your details.</p>
+      <button type="submit" class="w-full inline-flex items-center justify-center h-[52px] px-8 rounded-md bg-black text-bone font-label text-label uppercase hover:bg-graphite transition-colors duration-300">Request a free quote</button>
+      <p class="font-caption text-[12px] leading-4 text-ink/80 mt-3 text-center">No obligation. We never share your details.</p>
     </div>
   </form>
 </div>

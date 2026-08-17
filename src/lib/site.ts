@@ -12,7 +12,8 @@ export const site = {
   phoneHref: "+447734903439",
   phoneIntl: "+44 7734 903439",
   phoneNote: "",
-  email: "hello@hg-construction.co.uk",
+  /** public contact address; the forms deliver to the same inbox (lib/forms.ts INBOX, kept separate because FormSubmit activation is per address) */
+  email: "hangardconstruction@gmail.com",
   addressLines: ["Hangard Construction", "3 Anderson Close, Harefield", "Uxbridge, UB9 6HF"],
   /** structured NAP, keep byte-identical to the Google Business Profile */
   address: {

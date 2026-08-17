@@ -29,7 +29,7 @@
       "Premium construction and renovation main contractor. Extensions, loft and basement conversions, renovations, roofing, kitchens, bathrooms, electrical, plumbing, maintenance and landscaping, managed end to end by one accountable team.",
     phone: "07734 903439",
     whatsapp: "https://wa.me/447734903439",
-    email: "hello@hg-construction.co.uk",
+    email: "hangardconstruction@gmail.com",
     address: "3 Anderson Close, Harefield, Uxbridge, UB9 6HF",
     based: "Harefield, West London",
     hours: "Mon–Sat, 8am–6pm",

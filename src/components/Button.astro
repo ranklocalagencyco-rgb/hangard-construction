@@ -8,7 +8,7 @@ interface Props {
 const { href, variant = "brass", class: className = "" } = Astro.props;
 
 const base =
-  "inline-flex items-center justify-center h-[52px] px-8 font-label text-label uppercase transition-all duration-300";
+  "inline-flex items-center justify-center h-[52px] px-8 rounded-md font-label text-label uppercase transition-all duration-300";
 const variants: Record<Variant, string> = {
   brass: "bg-brass text-ink hover:bg-bronze hover:-translate-y-0.5",
   ink: "bg-black text-bone hover:bg-graphite hover:-translate-y-0.5",
