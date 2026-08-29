@@ -1,12 +1,16 @@
 ---
 import Container from "./Container.astro";
 import Eyebrow from "./Eyebrow.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   eyebrow?: string;
   heading?: string;
+  /** optional link under the steps, e.g. "/about" (omit on the About page itself) */
+  moreHref?: string;
+  moreLabel?: string;
 }
-const { eyebrow = "Our process", heading = "How your project runs" } = Astro.props;
+const { eyebrow = "Our process", heading = "How your project runs", moreHref, moreLabel = "More about how we work" } = Astro.props;
 
 const steps = [
   { n: "01", t: "Consultation & survey", b: "We visit your home, understand your brief and take the measurements that make a quote meaningful." },
@@ -32,5 +36,10 @@ const steps = [
         ))
       }
     </div>
+    {moreHref && (
+      <div class="mt-10">
+        <a href={moreHref} class="inline-flex items-center text-label uppercase text-brass-deep hover:text-bronze font-label">{moreLabel}<Icon name="arrow_forward" class="text-lg ml-1" /></a>
+      </div>
+    )}
   </Container>
 </section>

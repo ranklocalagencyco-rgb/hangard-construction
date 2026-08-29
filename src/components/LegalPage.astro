@@ -8,8 +8,9 @@ interface Props {
   title: string;
   description: string;
   updated: string;
+  numbered?: boolean;
 }
-const { title, description, updated } = Astro.props;
+const { title, description, updated, numbered = false } = Astro.props;
 ---
 <BaseLayout title={`${title} | Hangard Construction`} description={description}>
   <header class="pt-32 pb-12 bg-bone border-b border-stone">
@@ -28,7 +29,7 @@ const { title, description, updated } = Astro.props;
   </header>
   <section class="py-14 md:py-20">
     <Container>
-      <div class="article-body max-w-[68ch]">
+      <div class:list={["article-body max-w-[68ch]", numbered && "legal-numbered"]}>
         <slot />
       </div>
     </Container>

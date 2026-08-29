@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import Container from "./Container.astro";
 import Eyebrow from "./Eyebrow.astro";
 import ArticleCard from "./ArticleCard.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   title?: string;
@@ -11,8 +12,11 @@ interface Props {
   posts?: string[];
   /** alternative: auto-match all posts in this category (most recent first) */
   category?: string;
+  /** optional "see all" link rendered under the grid, e.g. "/blog" */
+  moreHref?: string;
+  moreLabel?: string;
 }
-const { title = "From the Journal", posts = [], category } = Astro.props;
+const { title = "From the Journal", posts = [], category, moreHref, moreLabel = "All guides" } = Astro.props;
 
 const all = await getCollection("blog");
 let selected: CollectionEntry<"blog">[] = [];
@@ -48,6 +52,11 @@ const gridClass =
         <div class:list={[gridClass]}>
           {selected.map((p) => <ArticleCard post={p} />)}
         </div>
+        {moreHref && (
+          <div class="mt-10">
+            <a href={moreHref} class="inline-flex items-center text-label uppercase text-brass-deep hover:text-bronze font-label">{moreLabel}<Icon name="arrow_forward" class="text-lg ml-1" /></a>
+          </div>
+        )}
       </Container>
     </section>
   )

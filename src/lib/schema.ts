@@ -15,6 +15,8 @@ const BIZ_ID = `${ORIGIN}/#localbusiness`;
 const SITE_ID = `${ORIGIN}/#website`;
 const ref = (id: string) => ({ "@id": id });
 const abs = (path: string) => (path === "/" ? `${ORIGIN}/` : `${ORIGIN}${path}`);
+/** Live social profile URLs for `sameAs`. Skips "#" placeholders in site.social. */
+const socialProfiles = () => site.social.map((p) => p.href).filter((h) => h.startsWith("http"));
 
 const crumbLabel: Record<Silo, string> = {
   services: "Services",
@@ -148,6 +150,7 @@ export function localBusinessNode() {
     logo: `${ORIGIN}/logo/hangard-logo.png`,
     telephone: site.phoneIntl,
     email: site.email,
+    sameAs: socialProfiles(),
     priceRange: "£££",
     address: postalAddress(),
     areaServed,
@@ -208,6 +211,7 @@ export const contactGraph = () => [
     name: site.name,
     telephone: site.phoneIntl,
     email: site.email,
+    sameAs: socialProfiles(),
     address: postalAddress(),
   },
   breadcrumb([
@@ -239,7 +243,7 @@ export function siloHubGraph(silo: Silo) {
   ];
 }
 
-export const areasHubGraph = () => [
+export const areasHubGraph = (faqs: FAQ[] = []) => [
   {
     "@type": "CollectionPage",
     "@id": `${ORIGIN}/service-areas#webpage`,
@@ -254,6 +258,7 @@ export const areasHubGraph = () => [
     { name: "Home", url: `${ORIGIN}/` },
     { name: "Service Areas", url: abs("/service-areas") },
   ]),
+  ...(faqs.length ? [faqPage(faqs)] : []),
 ];
 
 export function serviceGraph(service: Service) {

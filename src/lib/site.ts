@@ -30,7 +30,7 @@ export const site = {
     "From our Harefield base we serve homeowners across West London, the Chilterns, Hertfordshire, Berkshire and prime central London.",
   social: [
     { label: "Instagram", href: "#", icon: "instagram" as const },
-    { label: "LinkedIn", href: "#", icon: "linkedin" as const },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61591434333495", icon: "facebook" as const },
   ],
 } as const;
 

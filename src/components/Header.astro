@@ -53,16 +53,16 @@ const navLinks = [
       </span>
     </a>
 
-    <div class="hidden lg:flex items-center gap-9">
+    <div class="hidden lg:flex items-center gap-5 xl:gap-9">
       <a
         href="/"
-        class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2"
+        class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2 whitespace-nowrap"
         aria-current={isActive("/") ? "page" : undefined}>Home</a
       >
       <div class="relative has-drop">
         <a
           href="/services"
-          class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2"
+          class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2 whitespace-nowrap"
           aria-current={servicesActive ? "page" : undefined}>Services</a
         >
         <div class="drop opacity-0 invisible -translate-y-1 absolute left-1/2 -translate-x-1/2 top-full pt-4">
@@ -94,7 +94,7 @@ const navLinks = [
         navLinks.slice(1).map((l) => (
           <a
             href={l.href}
-            class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2"
+            class="nav-link font-label text-label uppercase text-bone hover:text-brass transition-colors py-2 whitespace-nowrap"
             aria-current={isActive(l.href) ? "page" : undefined}
           >
             {l.label}
@@ -103,10 +103,18 @@ const navLinks = [
       }
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1 sm:gap-3">
+      <a
+        href={`tel:${site.phoneHref}`}
+        class="inline-flex items-center gap-2 h-[50px] px-2 font-label text-label uppercase text-bone hover:text-brass transition-colors whitespace-nowrap"
+        aria-label={`Call ${site.phoneDisplay}`}
+      >
+        <Icon name="call" class="text-xl text-brass" />
+        <span class="lg:hidden xl:inline">{site.phoneDisplay}</span>
+      </a>
       <a
         href="/contact"
-        class="hidden lg:inline-flex items-center justify-center h-[50px] px-7 rounded-md bg-brass text-ink font-label text-label uppercase hover:bg-bronze hover:-translate-y-0.5 transition-all duration-300"
+        class="hidden lg:inline-flex items-center justify-center h-[50px] px-6 xl:px-7 rounded-md bg-brass text-ink font-label text-label uppercase whitespace-nowrap hover:bg-bronze hover:-translate-y-0.5 transition-all duration-300"
         >Get a quote</a
       >
       <button id="menu-btn" aria-label="Open menu" aria-expanded="false" class="lg:hidden p-2 text-bone">
@@ -147,7 +155,8 @@ const navLinks = [
     <a href="/about" class="block font-heading text-[28px] font-semibold py-3 border-b border-white/10">About</a>
     <a href="/contact" class="block font-heading text-[28px] font-semibold py-3 border-b border-white/10">Contact</a>
   </div>
-  <div class="p-5 border-t border-white/10 shrink-0">
-    <a href="/contact" class="flex items-center justify-center h-[52px] w-full rounded-md bg-brass text-ink font-label text-label uppercase">Get a quote</a>
+  <div class="p-5 border-t border-white/10 shrink-0 grid grid-cols-2 gap-3">
+    <a href={`tel:${site.phoneHref}`} class="flex items-center justify-center gap-2 h-[52px] rounded-md border-[1.5px] border-bone/50 text-bone font-label text-label uppercase whitespace-nowrap hover:bg-brass hover:text-ink hover:border-brass hover:-translate-y-0.5 transition-all duration-300"><Icon name="call" class="text-lg" />{site.phoneDisplay}</a>
+    <a href="/contact" class="flex items-center justify-center h-[52px] rounded-md bg-brass text-ink font-label text-label uppercase hover:bg-bronze hover:-translate-y-0.5 transition-all duration-300">Get a quote</a>
   </div>
 </div>

@@ -15,6 +15,7 @@ import FAQList from "./FAQList.astro";
 import RelatedGuides from "./RelatedGuides.astro";
 import CTASection from "./CTASection.astro";
 import HeroForm from "./HeroForm.astro";
+import TrustStrip from "./TrustStrip.astro";
 
 interface Props {
   service: Service;
@@ -32,19 +33,23 @@ const featured = service.featuredAreas
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
 ---
 <!-- Hero -->
-<header class="relative pt-20 bg-black text-bone overflow-hidden">
+<header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
   <div class="absolute inset-0 z-0">
     <Image src={projectImage(service.heroImage)} alt={`Recent ${service.navLabel.toLowerCase()} project`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
   </div>
   <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.9), rgba(22,29,36,.5))"></div>
-  <div class="relative z-20">
+  <div class="absolute top-20 inset-x-0 z-20">
     <Container>
-      <nav class="py-5 text-caption uppercase tracking-[0.06em] text-bone/50" style="text-shadow:0 2px 18px rgba(22,29,36,.8)">
+      <nav class="py-4 text-caption uppercase tracking-[0.06em] text-bone/50" style="text-shadow:0 2px 18px rgba(22,29,36,.8)">
         <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
         <a href={silos[service.silo].href} class="hover:text-brass">{crumbLabel}</a> <span class="mx-2">/</span>
         <span class="text-bone/80">{service.navLabel}</span>
       </nav>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+    </Container>
+  </div>
+  <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
         <div class="lg:col-span-7" style="text-shadow:0 2px 18px rgba(22,29,36,.8)">
           <Eyebrow dark class="mb-5">{crumbLabel}</Eyebrow>
           <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{service.h1}</h1>
@@ -61,6 +66,7 @@ const featured = service.featuredAreas
     </Container>
   </div>
 </header>
+<TrustStrip />
 
 <!-- Overview -->
 <section class="py-14 md:py-24">
@@ -150,7 +156,7 @@ const featured = service.featuredAreas
   </Container>
 </section>
 
-<ProcessSteps />
+<ProcessSteps moreHref="/about" />
 
 {
   related.length > 0 && (

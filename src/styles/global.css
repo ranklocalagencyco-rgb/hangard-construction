@@ -196,6 +196,37 @@ body {
 .article-body li::marker {
   color: var(--color-brass);
 }
+
+/* Numbered legal clauses: headings 1, 2, 3 and paragraphs 1.1, 1.2. Opt-in via LegalPage `numbered` */
+.legal-numbered {
+  counter-reset: clause;
+}
+.legal-numbered h2 {
+  counter-increment: clause;
+  counter-reset: sub;
+}
+.legal-numbered h2::before {
+  content: counter(clause) ". ";
+  color: var(--color-brass-deep);
+}
+.legal-numbered h2 ~ p {
+  counter-increment: sub;
+  position: relative;
+  padding-left: 3rem;
+}
+.legal-numbered h2 ~ p::before {
+  content: counter(clause) "." counter(sub);
+  position: absolute;
+  left: 0;
+  font-family: var(--font-caption);
+  color: var(--color-brass-deep);
+}
+.legal-numbered h2 ~ ul,
+.legal-numbered h2 ~ ol {
+  margin-left: 3rem;
+  padding-left: 1.75rem;
+  list-style: lower-alpha;
+}
 .article-body a {
   color: var(--color-ink);
   text-decoration: underline;

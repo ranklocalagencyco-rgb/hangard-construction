@@ -2,13 +2,16 @@
 import { Image } from "astro:assets";
 import { projectImage } from "../lib/images";
 import { silos } from "../lib/site";
-import { servicesInSilo } from "../data/services";
+import { services, servicesInSilo } from "../data/services";
 import type { Silo } from "../lib/types";
 import Container from "./Container.astro";
 import Eyebrow from "./Eyebrow.astro";
+import Button from "./Button.astro";
 import ServiceGrid from "./ServiceGrid.astro";
 import CTASection from "./CTASection.astro";
 import HeroForm from "./HeroForm.astro";
+import TrustStrip from "./TrustStrip.astro";
+import AreasBand from "./AreasBand.astro";
 
 interface Props {
   silo: Silo;
@@ -17,8 +20,8 @@ const { silo } = Astro.props;
 
 const meta: Record<Silo, { h1: string; lead: string; hero: string }> = {
   services: {
-    h1: "Construction & renovation services",
-    lead: "Extensions, renovations, basement and loft conversions and roofing. Five structural services delivered by one accountable team across West London and the Home Counties.",
+    h1: "All our services",
+    lead: "Extensions, renovations, conversions, kitchens, bathrooms, electrical, plumbing & heating, maintenance and landscaping. Every service we deliver, from one accountable team across West London and the Home Counties.",
     hero: "p18.png",
   },
   installations: {
@@ -33,7 +36,13 @@ const meta: Record<Silo, { h1: string; lead: string; hero: string }> = {
   },
 };
 const m = meta[silo];
-const list = servicesInSilo(silo);
+const list = silo === "services" ? services : servicesInSilo(silo);
+const heroEyebrow = silo === "services" ? "All services" : silos[silo].eyebrow;
+const browseLabel: Record<Silo, string> = {
+  services: "See our services",
+  installations: "See our installations",
+  maintenance: "See what we cover",
+};
 const ctaHeading =
   silo === "services"
     ? "Not sure which service you need?"
@@ -41,22 +50,30 @@ const ctaHeading =
       ? "Planning a kitchen, bathroom, rewire or new boiler?"
       : "Need maintenance or outdoor work?";
 ---
-<header class="relative pt-20 bg-black text-bone overflow-hidden">
+<header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
   <div class="absolute inset-0 z-0 opacity-60">
     <Image src={projectImage(m.hero)} alt={`Recent ${silos[silo].label.toLowerCase()} project`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
   </div>
   <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.92), rgba(22,29,36,.55))"></div>
-  <div class="relative z-20">
+  <div class="absolute top-20 inset-x-0 z-20">
     <Container>
-      <nav class="py-5 text-caption uppercase tracking-[0.06em] text-bone/50">
+      <nav class="py-4 text-caption uppercase tracking-[0.06em] text-bone/50">
         <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
         <span class="text-bone/80">{silos[silo].label}</span>
       </nav>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+    </Container>
+  </div>
+  <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
         <div class="lg:col-span-7">
-          <Eyebrow dark class="mb-5">{silos[silo].eyebrow}</Eyebrow>
+          <Eyebrow dark class="mb-5">{heroEyebrow}</Eyebrow>
           <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{m.h1}</h1>
           <p class="font-body text-body-lg text-bone/80 max-w-xl">{m.lead}</p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-4">
+            <Button href="#hf-form" variant="brass">Get a free quote</Button>
+            <Button href="#services" variant="outline-bone">{browseLabel[silo]}</Button>
+          </div>
         </div>
         <div class="lg:col-span-5 lg:col-start-8">
           <HeroForm context={silos[silo].label} />
@@ -65,12 +82,18 @@ const ctaHeading =
     </Container>
   </div>
 </header>
+<TrustStrip />
 
-<section class="py-14 md:py-24">
+<section id="services" class="py-14 md:py-24">
   <Container>
     <h2 class="sr-only">{silos[silo].label}</h2>
     <ServiceGrid services={list} />
   </Container>
 </section>
+
+<AreasBand
+  heading="Areas we cover"
+  body="Every service on this page is available across West London and the Home Counties. Pick your area for local detail, recent projects nearby and the work most in demand there."
+/>
 
 <CTASection heading={ctaHeading} body="Describe your project and we'll point you to the right team and arrange a survey." />

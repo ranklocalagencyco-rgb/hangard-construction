@@ -4,35 +4,167 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/Container.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
 import Icon from "../../components/Icon.astro";
+import Button from "../../components/Button.astro";
 import CTASection from "../../components/CTASection.astro";
 import HeroForm from "../../components/HeroForm.astro";
+import TrustStrip from "../../components/TrustStrip.astro";
+import ServiceGrid from "../../components/ServiceGrid.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import FAQList from "../../components/FAQList.astro";
+import RelatedGuides from "../../components/RelatedGuides.astro";
 import { projectImage } from "../../lib/images";
-import { areaHref } from "../../lib/site";
-import { areasByRegion } from "../../data/areas";
+import { areaHref, serviceHref, silos, siloOrder, site } from "../../lib/site";
+import { areas, areasByRegion } from "../../data/areas";
+import { getService, services } from "../../data/services";
 import { areasHubGraph } from "../../lib/schema";
+import type { FAQ, Service } from "../../lib/types";
+
+/* ------------------------------ Region finder ------------------------------ */
+
+// One-line steer per region: the housing stock and the work it tends to need.
+const regionBlurbs: Record<string, string> = {
+  "Buckinghamshire & the Chilterns":
+    "Detached family homes, AONB villages and larger plots. Whole-house renovations, extensions and landscaping lead here.",
+  "Prime central & west London":
+    "Period terraces, stucco facades and tight sites. Basements, loft conversions, heritage roofing and discreet property maintenance.",
+  "Hillingdon & Harrow":
+    "Our home patch. Semis and 1930s houses minutes from our Harefield base: kitchens, bathrooms, lofts and extensions.",
+  "West London":
+    "Victorian and Edwardian family houses, much of it in conservation areas. Side-return extensions, lofts and gardens.",
+  Hertfordshire:
+    "From Watford's terraces to the larger homes of Rickmansworth and Chorleywood. Loft conversions, renovations and outdoor work.",
+  Berkshire:
+    "Windsor, Ascot and Bracknell. Loft conversions, extensions and high-end landscaping, with listed-building experience where it's needed.",
+};
+
+const anchorId = (name: string) =>
+  name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/** The services most in demand across a region, weighted by each area's lead-service order. */
+function popularServices(group: (typeof areasByRegion)[number]): Service[] {
+  const score = new Map<string, number>();
+  for (const a of group.areas) a.leadServices.forEach((k, i) => score.set(k, (score.get(k) ?? 0) + (3 - i)));
+  return [...score.entries()]
+    .sort((x, y) => y[1] - x[1])
+    .slice(0, 3)
+    .map(([k]) => getService(k)!)
+    .filter(Boolean);
+}
+
+const regionsView = areasByRegion.map((g) => ({
+  ...g,
+  id: `region-${anchorId(g.name)}`,
+  blurb: regionBlurbs[g.name] ?? "",
+  popular: popularServices(g),
+}));
+
+const totalAreas = areas.length;
+const totalRegions = areasByRegion.length;
+
+// High-intent quick links straight from the hero.
+const popularAreas = ["watford", "ealing", "richmond", "uxbridge", "kensington", "beaconsfield"]
+  .map((s) => areas.find((a) => a.slug === s)!)
+  .filter(Boolean);
+
+/* ------------------------- Snippets from other pages ------------------------ */
+
+const featuredServices = [
+  "services/extensions",
+  "services/loft-conversions",
+  "services/renovations",
+  "installations/kitchens",
+  "installations/bathrooms",
+  "maintenance/landscaping",
+].map((k) => getService(k)!);
+
+const values = [
+  { t: "Craftsmanship", b: "Shadow gaps, flush reveals, true lines. The details others skip are where we spend our time." },
+  { t: "Accountability", b: "One team owns your project end to end. No finger-pointing between trades." },
+  { t: "Communication", b: "A named contact, regular updates and no surprises on cost or programme." },
+  { t: "Respect for your home", b: "Dust protection, daily clean-downs and considerate working, because you still live here." },
+];
+
+const recent = [
+  { src: "p03.png", title: "Side-return extension", slug: "ealing", area: "Ealing" },
+  { src: "p30.png", title: "Mansard loft conversion", slug: "richmond", area: "Richmond" },
+  { src: "p07.png", title: "Full house renovation", slug: "beaconsfield", area: "Beaconsfield" },
+];
+
+const stats = [
+  { n: String(totalAreas), l: "towns & boroughs" },
+  { n: String(totalRegions), l: "regions, one base" },
+  { n: String(services.length), l: "services under one roof" },
+  { n: "1", l: "accountable team" },
+];
+
+const linkClass = "text-ink underline decoration-brass underline-offset-4 hover:text-brass";
+
+const faqs: FAQ[] = [
+  {
+    q: "Do you cover my area?",
+    a: `We cover ${totalAreas} towns and boroughs across West London, Buckinghamshire and the Chilterns, Hertfordshire, Berkshire and prime central London, all listed on this page. If yours isn't there, get in touch anyway: we travel further for the right project.`,
+  },
+  {
+    q: "Where are you based?",
+    a: "Harefield, in the London Borough of Hillingdon, right where West London meets Buckinghamshire and Hertfordshire. That puts most of the areas we cover within easy reach for surveys, site visits and day-to-day project management.",
+  },
+  {
+    q: "How quickly can you come out to look at the job?",
+    a: "We'll be in touch within one working day of your enquiry to arrange a survey at a time that suits you. We visit your home, talk through the brief and take the measurements a written quote needs.",
+  },
+  {
+    q: "Are quotes and site visits free?",
+    a: "Yes. Quotes and initial site visits are free and without obligation in every area we cover.",
+  },
+  {
+    q: "Do you handle planning permission with my local council?",
+    a: "Yes. We prepare and manage planning and building-regulations applications with your local authority, from Buckinghamshire Council and Three Rivers to Hillingdon, Ealing, Richmond and the Royal Borough of Kensington and Chelsea, as part of our design-and-build service.",
+  },
+  {
+    q: "Do you work in conservation areas and on listed buildings?",
+    a: "Yes. A good share of our work is in conservation areas, across Richmond, Chiswick, Ealing, Kensington and Chelsea and the Chilterns villages, and we're used to the extra design care and consents these projects need. Our Journal has a guide to renovating in a conservation area.",
+  },
+];
 ---
 <BaseLayout
   title="Areas We Cover in West London & the Home Counties | Hangard"
-  description="We cover West London, the Chilterns, Hertfordshire, Berkshire & prime central London, 36 towns & boroughs from our Harefield base. Find your area."
-  jsonLd={areasHubGraph()}
+  description="Premium builders covering 36 towns & boroughs across West London, the Chilterns, Hertfordshire, Berkshire & prime central London from our Harefield base. Find your area & get a free quote."
+  jsonLd={areasHubGraph(faqs)}
   enquiry="building work in my area"
 >
-  <header class="relative pt-20 bg-black text-bone overflow-hidden">
+  <!-- Hero -->
+  <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
     <div class="absolute inset-0 z-0 opacity-40">
       <Image src={projectImage("p16.png")} alt="Recent project across West London" width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
     </div>
     <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.92), rgba(22,29,36,.6))"></div>
-    <div class="relative z-20">
+    <div class="absolute top-20 inset-x-0 z-20">
       <Container>
-        <nav class="py-5 text-caption uppercase tracking-[0.06em] text-bone/50">
+        <nav class="py-4 text-caption uppercase tracking-[0.06em] text-bone/50">
           <a href="/" class="hover:text-brass">Home</a> <span class="mx-2">/</span>
           <span class="text-bone/80">Service Areas</span>
         </nav>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center pt-8 pb-16 md:pb-20">
+      </Container>
+    </div>
+    <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
+      <Container>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
           <div class="lg:col-span-7">
             <Eyebrow dark class="mb-5">Areas we cover</Eyebrow>
-            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Builders across West London & the Home Counties</h1>
-            <p class="font-body text-body-lg text-bone/80 max-w-xl">Based in Harefield, we work across the Chilterns, Hertfordshire, Berkshire, the west London suburbs and prime central London. Find your area below.</p>
+            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">Premium builders across West London & the Home Counties</h1>
+            <p class="font-body text-body-lg text-bone/80 max-w-xl">One accountable team, based in Harefield, covering {totalAreas} towns and boroughs across the Chilterns, Hertfordshire, Berkshire, the west London suburbs and prime central London.</p>
+            <div class="mt-9 flex flex-col sm:flex-row gap-4">
+              <Button href="#hf-form" variant="brass">Get a free quote</Button>
+              <Button href="#areas" variant="outline-bone">Find your area</Button>
+            </div>
+            <p class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-caption text-caption uppercase tracking-[0.06em] text-bone/55">
+              <span>Popular:</span>
+              {popularAreas.map((a, i) => (
+                <>
+                  <a href={areaHref(a.slug)} class="text-bone/85 hover:text-brass transition-colors">{a.name}</a>{i < popularAreas.length - 1 && <span class="text-bone/35">·</span>}
+                </>
+              ))}
+            </p>
           </div>
           <div class="lg:col-span-5 lg:col-start-8">
             <HeroForm context="Service areas" intro="Tell us where you are and what you're planning. We'll confirm we cover you and be in touch within one working day." />
@@ -41,23 +173,83 @@ import { areasHubGraph } from "../../lib/schema";
       </Container>
     </div>
   </header>
+  <TrustStrip />
 
-  <CTASection eyebrow="Start the conversation" heading="Don't see your area?" body="We travel across the region for the right project. Get in touch and we'll let you know." />
-
+  <!-- Coverage -->
   <section class="py-14 md:py-24">
     <Container>
-      <div class="space-y-14">
-        {
-          areasByRegion.map((group) => (
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-stone pt-10">
-              <div class="lg:col-span-3">
-                <h2 class="font-heading text-headline-md font-semibold text-ink">{group.name}</h2>
-                <p class="font-caption text-caption uppercase text-brass-deep mt-2">{group.areas.length} areas</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-start">
+        <div class="lg:col-span-7">
+          <Eyebrow class="mb-4">Where we work</Eyebrow>
+          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6">One team, one base, {totalAreas} towns and boroughs.</h2>
+          <div class="space-y-5 font-body text-body-md text-slate max-w-2xl">
+            <p>{site.regionBlurb} Harefield sits where West London meets Buckinghamshire and Hertfordshire, so most of the areas we cover are within easy reach for a survey, a site visit or a quick trip back to check on progress.</p>
+            <p>Every area gets the same team, the same standard and the same single point of contact, whether the job is a <a href={serviceHref("services", "extensions")} class={linkClass}>side-return extension</a> in Ealing, a <a href={serviceHref("services", "basement-conversions")} class={linkClass}>basement</a> in Kensington or a <a href={serviceHref("maintenance", "landscaping")} class={linkClass}>garden</a> in Beaconsfield.</p>
+          </div>
+
+          <dl class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-stone border border-stone">
+            {stats.map((s) => (
+              <div class="bg-surface p-5">
+                <dt class="sr-only">{s.l}</dt>
+                <dd class="font-heading text-headline-md text-ink">{s.n}</dd>
+                <dd class="font-caption text-caption uppercase tracking-[0.04em] text-slate mt-1">{s.l}</dd>
               </div>
-              <div class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3">
+            ))}
+          </dl>
+
+          <div class="mt-10">
+            <p class="font-caption text-caption uppercase tracking-[0.06em] text-slate mb-3">Jump to a region</p>
+            <div class="flex flex-wrap gap-2.5">
+              {regionsView.map((g) => (
+                <a href={`#${g.id}`} class="inline-flex items-center gap-2 border border-stone bg-surface px-4 py-2 font-caption text-caption uppercase tracking-[0.04em] text-ink hover:border-brass hover:text-brass transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>{g.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/5] border border-stone overflow-hidden">
+            <Image src={projectImage("p11.png")} alt="Hangard Construction project in West London" width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Area finder -->
+  <section id="areas" class="py-14 md:py-24 bg-surface-low border-y border-stone scroll-mt-20">
+    <Container>
+      <div class="max-w-2xl mb-6">
+        <Eyebrow class="mb-4">Find your area</Eyebrow>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Every town and borough we cover</h2>
+        <p class="font-body text-body-md text-slate mt-4">Pick your area for local knowledge, the projects most in demand there, recent work nearby and answers to the questions we hear most.</p>
+      </div>
+      <div>
+        {
+          regionsView.map((group) => (
+            <div id={group.id} class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-6 border-t border-stone py-10 scroll-mt-28">
+              <div class="lg:col-span-4">
+                <div class="flex items-baseline gap-3 flex-wrap">
+                  <h3 class="font-heading text-headline-md font-semibold text-ink">{group.name}</h3>
+                  <span class="font-caption text-caption uppercase text-brass-deep">{group.areas.length} areas</span>
+                </div>
+                <p class="font-body text-body-md text-slate mt-3 max-w-md">{group.blurb}</p>
+                {group.popular.length > 0 && (
+                  <p class="font-caption text-caption text-slate mt-4">
+                    <span class="uppercase tracking-[0.04em]">Popular here:</span>{" "}
+                    {group.popular.map((s, i) => (
+                      <>
+                        <a href={serviceHref(s.silo, s.slug)} class={linkClass}>{s.navLabel}</a>{i < group.popular.length - 1 && ", "}
+                      </>
+                    ))}
+                  </p>
+                )}
+              </div>
+              <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 content-start">
                 {group.areas.map((a) => (
-                  <a href={areaHref(a.slug)} class="font-body text-body-md text-slate hover:text-ink hover:translate-x-1 transition-all duration-200 inline-flex items-center">
-                    <Icon name="near_me" class="text-base text-brass mr-2" />{a.name}
+                  <a href={areaHref(a.slug)} class="flex items-center gap-2 sm:gap-2.5 border border-stone bg-surface px-3 sm:px-4 py-3 font-body text-body-md leading-snug text-ink hover:border-brass hover:text-brass transition-colors">
+                    <Icon name="near_me" class="text-brass text-lg shrink-0" /><span>{a.name}</span>
                   </a>
                 ))}
               </div>
@@ -67,4 +259,103 @@ import { areasHubGraph } from "../../lib/schema";
       </div>
     </Container>
   </section>
+
+  <CTASection
+    eyebrow="Not on the list?"
+    heading="Don't see your area?"
+    body="We travel across the region for the right project. Tell us where you are and what you're planning and we'll confirm within one working day."
+    primaryLabel="Ask if we cover you"
+    secondaryHref={`tel:${site.phoneHref}`}
+    secondaryLabel={`Call ${site.phoneDisplay}`}
+  />
+
+  <!-- Services snippet -->
+  <section class="py-14 md:py-24">
+    <Container>
+      <div class="max-w-2xl mb-14">
+        <Eyebrow class="mb-4">What we do</Eyebrow>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-5">Twelve services, every area.</h2>
+        <p class="font-body text-body-md text-slate">Whether you're in Watford or Windsor, the same design-and-build team delivers the structure, the services and the finish, so nothing falls between the trades.</p>
+      </div>
+      <ServiceGrid services={featuredServices} />
+      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
+        <Button href="/services" variant="outline-ink">All {services.length} services</Button>
+        <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-caption text-caption uppercase tracking-[0.04em] text-slate">
+          {siloOrder.map((silo, i) => (
+            <>
+              <a href={silos[silo].href} class="whitespace-nowrap text-ink hover:text-brass transition-colors">{silos[silo].eyebrow}</a>{i < siloOrder.length - 1 && <span class="text-brass">·</span>}
+            </>
+          ))}
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Why us -->
+  <section class="py-14 md:py-24 bg-black text-bone">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5">
+          <Eyebrow dark class="mb-4">Why Hangard</Eyebrow>
+          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold mb-6">Why homeowners across the region choose us</h2>
+          <p class="font-body text-body-md text-bone/65 max-w-md mb-8">A builder with an architect's discipline. Design, structural work and finishing under one accountable team, from Harefield to Kensington.</p>
+          <Button href="/about" variant="outline-bone">About the firm</Button>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+          {values.map((v) => (
+            <div class="border-t-2 border-brass pt-5">
+              <h3 class="font-heading text-headline-sm font-semibold text-bone mb-2">{v.t}</h3>
+              <p class="font-body text-body-md text-bone/60">{v.b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <ProcessSteps heading="Four stages, one standard, wherever you are." moreHref="/about" />
+
+  <!-- Recent projects -->
+  <section class="py-14 md:py-24">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-xl">
+          <Eyebrow class="mb-4">Selected work</Eyebrow>
+          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Recent projects across the region</h2>
+        </div>
+        <p class="font-body text-body-md text-slate max-w-sm">A snapshot of homes we've extended, converted and renovated. Each area page has more work from nearby.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          recent.map((p) => (
+            <figure class="group">
+              <a href={areaHref(p.slug)} class="block aspect-[4/5] border border-stone overflow-hidden mb-4">
+                <Image src={projectImage(p.src)} alt={`${p.title} in ${p.area}`} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+              </a>
+              <figcaption class="flex items-baseline justify-between gap-4">
+                <span class="font-heading text-headline-sm text-ink">{p.title}</span>
+                <a href={areaHref(p.slug)} class="font-caption text-caption uppercase text-brass-deep hover:text-ink transition-colors whitespace-nowrap">{p.area} &rarr;</a>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <RelatedGuides
+    title="Guides for homeowners across the region"
+    posts={["house-extension-cost-west-london", "renovating-conservation-area-guide", "basement-planning-permission-rbkc"]}
+    moreHref="/blog"
+  />
+
+  <FAQList id="faqs" heading="Coverage questions" faqs={faqs} asideText="Something else on your mind?" asideLinkText="Get in touch" />
+
+  <CTASection
+    heading="Ready to start? Tell us where you are."
+    body="A free, no-obligation site visit and a clear, written quote, in every area we cover."
+    primaryLabel="Request a quote"
+    secondaryHref="#areas"
+    secondaryLabel="Find your area"
+  />
 </BaseLayout>

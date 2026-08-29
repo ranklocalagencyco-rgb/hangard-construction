@@ -1,0 +1,25 @@
+---
+import Container from "./Container.astro";
+
+/** Sits directly under every photo hero (home, hubs, service + area pages, about, journal). */
+const trust = [
+  "Free, no-obligation quotes",
+  "Fully insured & project-managed",
+  "Based in Harefield",
+  "West London & the Home Counties",
+];
+---
+<section class="border-b border-stone bg-bone" aria-label="Why choose Hangard">
+  <Container>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 py-6 text-center">
+      {
+        trust.map((t, i) => (
+          <div class="flex items-center gap-4 md:gap-8">
+            <span class="font-caption text-caption uppercase tracking-[0.08em] text-ink/80">{t}</span>
+            {i < trust.length - 1 && <span class="hidden md:block w-1.5 h-1.5 rounded-full bg-brass" />}
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

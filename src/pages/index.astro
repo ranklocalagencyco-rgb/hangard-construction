@@ -7,12 +7,13 @@ import Button from "../components/Button.astro";
 import ServiceGrid from "../components/ServiceGrid.astro";
 import CTASection from "../components/CTASection.astro";
 import HeroForm from "../components/HeroForm.astro";
+import TrustStrip from "../components/TrustStrip.astro";
+import AreasBand from "../components/AreasBand.astro";
 import FormSubmitFields from "../components/FormSubmitFields.astro";
 import { projectImage } from "../lib/images";
 import { areaHref, site } from "../lib/site";
 import { formSubmit } from "../lib/forms";
 import { getService } from "../data/services";
-import { areasByRegion } from "../data/areas";
 import { homeGraph } from "../lib/schema";
 
 const featured = [
@@ -24,17 +25,10 @@ const featured = [
   "maintenance/landscaping",
 ].map((k) => getService(k)!);
 
-const trust = [
-  "Free, no-obligation quotes",
-  "Fully insured & project-managed",
-  "Based in Harefield",
-  "West London & the Home Counties",
-];
-
 const recent = [
-  { src: "p03.png", title: "Side-return extension", area: "Ealing" },
-  { src: "p30.png", title: "Mansard loft conversion", area: "Richmond" },
-  { src: "p07.png", title: "Full house renovation", area: "Beaconsfield" },
+  { src: "p03.png", title: "Side-return extension", slug: "ealing", area: "Ealing" },
+  { src: "p30.png", title: "Mansard loft conversion", slug: "richmond", area: "Richmond" },
+  { src: "p07.png", title: "Full house renovation", slug: "beaconsfield", area: "Beaconsfield" },
 ];
 
 const inputClass =
@@ -57,7 +51,7 @@ const labelClass =
       <Image src={projectImage("p16.png")} alt="Recent Hangard Construction project" width={1920} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
     </div>
     <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.94) 0%, rgba(22,29,36,.72) 32%, rgba(22,29,36,.45) 65%, rgba(22,29,36,.28) 100%)"></div>
-    <div class="relative z-20 w-full pb-12 md:pb-16 pt-28 md:pt-32">
+    <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
       <Container>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
           <div class="lg:col-span-7" style="text-shadow:0 2px 16px rgba(22,29,36,.9)">
@@ -77,21 +71,7 @@ const labelClass =
     </div>
   </header>
 
-  <!-- Trust strip -->
-  <section class="border-b border-stone bg-bone">
-    <Container>
-      <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 py-6 text-center">
-        {
-          trust.map((t, i) => (
-            <div class="flex items-center gap-4 md:gap-8">
-              <span class="font-caption text-caption uppercase tracking-[0.08em] text-ink/80">{t}</span>
-              {i < trust.length - 1 && <span class="hidden md:block w-1.5 h-1.5 rounded-full bg-brass" />}
-            </div>
-          ))
-        }
-      </div>
-    </Container>
-  </section>
+  <TrustStrip />
 
   <!-- Expertise -->
   <section class="py-14 md:py-24">
@@ -132,34 +112,7 @@ const labelClass =
   </section>
 
   <!-- Areas -->
-  <section class="py-14 md:py-24 bg-black text-bone">
-    <Container>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4">
-          <Eyebrow dark class="mb-4">Where we work</Eyebrow>
-          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold mb-6">Areas we cover</h2>
-          <p class="font-body text-body-md text-bone/65 mb-8">From our Harefield base we serve homeowners across West London, the Chilterns, Hertfordshire, Berkshire and prime central London.</p>
-          <Button href="/service-areas" variant="brass">All 36 areas</Button>
-        </div>
-        <div class="lg:col-span-7 lg:col-start-6 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8">
-          {
-            areasByRegion.map((group) => (
-              <div>
-                <h3 class="font-eyebrow text-caption uppercase text-bone/60 mb-3">{group.name}</h3>
-                <ul class="space-y-2">
-                  {group.areas.slice(0, 5).map((a) => (
-                    <li>
-                      <a href={areaHref(a.slug)} class="font-body text-body-md text-bone/80 hover:text-brass transition-colors">{a.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </Container>
-  </section>
+  <AreasBand />
 
   <!-- Recent projects -->
   <section class="py-14 md:py-24">
@@ -175,12 +128,12 @@ const labelClass =
         {
           recent.map((p) => (
             <figure class="group">
-              <div class="aspect-[4/5] border border-stone overflow-hidden mb-4">
+              <a href={areaHref(p.slug)} class="block aspect-[4/5] border border-stone overflow-hidden mb-4">
                 <Image src={projectImage(p.src)} alt={`${p.title} in ${p.area}`} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
-              </div>
-              <figcaption class="flex items-baseline justify-between">
+              </a>
+              <figcaption class="flex items-baseline justify-between gap-4">
                 <span class="font-heading text-headline-sm text-ink">{p.title}</span>
-                <span class="font-caption text-caption uppercase text-brass-deep">{p.area}</span>
+                <a href={areaHref(p.slug)} class="font-caption text-caption uppercase text-brass-deep hover:text-ink transition-colors whitespace-nowrap">{p.area} &rarr;</a>
               </figcaption>
             </figure>
           ))
@@ -227,7 +180,7 @@ const labelClass =
               <input id="cb-area" name="area" autocomplete="postal-code" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'. Optional." />
             </div>
             <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <button type="submit" class="inline-flex items-center justify-center h-[54px] px-9 rounded-md bg-black text-bone font-label text-label uppercase hover:bg-graphite hover:-translate-y-0.5 transition-all duration-300">Request callback</button>
+              <button type="submit" class="inline-flex items-center justify-center h-[52px] px-8 rounded-md bg-black text-bone font-label text-label uppercase hover:bg-brass hover:text-ink hover:-translate-y-0.5 transition-all duration-300">Request callback</button>
               <p class="font-caption text-caption text-slate">No obligation. We never share your details.</p>
             </div>
           </form>
