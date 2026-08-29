@@ -29,8 +29,8 @@ export const site = {
   regionBlurb:
     "From our Harefield base we serve homeowners across West London, the Chilterns, Hertfordshire, Berkshire and prime central London.",
   social: [
-    { label: "Instagram", href: "#", icon: "instagram" as const },
-    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61591434333495", icon: "facebook" as const },
+    { label: "Instagram", href: "https://www.instagram.com/hangardconstructionltd/", icon: "instagram" as const },
+    { label: "Facebook", href: "https://www.facebook.com/Hangardconstruction/", icon: "facebook" as const },
   ],
 } as const;
 
