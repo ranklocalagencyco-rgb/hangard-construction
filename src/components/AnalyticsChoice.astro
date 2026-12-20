@@ -1,0 +1,63 @@
+<section id="analytics-choice" aria-labelledby="choice-title" hidden>
+  <h2 id="choice-title">Analytics cookies</h2>
+  <p>
+    Can we use Google Analytics to count visits, contact clicks and enquiry forms?
+    You can change your choice in <strong>Cookie settings</strong> in the footer.
+    <a href="/cookies">How we use cookies</a>
+  </p>
+  <div>
+    <button type="button" data-choice="no">Reject analytics</button>
+    <button type="button" data-choice="yes">Accept analytics</button>
+  </div>
+</section>
+
+<script>
+  import { initAnalytics } from "../scripts/analytics";
+  initAnalytics();
+</script>
+
+<style>
+  section {
+    position: fixed;
+    z-index: 45;
+    left: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    width: min(26rem, calc(100% - 2.5rem));
+    max-height: 64dvh;
+    overflow: auto;
+    border: 1px solid #d8d1c5;
+    border-top: 3px solid #b08a4f;
+    border-radius: .5rem;
+    padding: 1rem 1.125rem 1.125rem;
+    background: #fff;
+    color: #161d24;
+    box-shadow: 0 .5rem 2.5rem #161d2438;
+  }
+  h2 { font: 650 1.2rem/1.25 var(--font-heading); }
+  p { margin: .4rem 0 .875rem; font-size: .875rem; line-height: 1.45; }
+  a { color: #725528; text-decoration: underline; text-underline-offset: .15em; }
+  div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  button {
+    background: #161d24;
+    color: #fff;
+    border-radius: .25rem;
+    padding: .65rem .35rem;
+    min-height: 44px;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  button:hover { background: #394652; }
+  :is(a,button):focus-visible { outline: 3px solid #82622f; outline-offset: 3px; }
+  @media (max-width: 40rem) {
+    section { left: .625rem; bottom: calc(.625rem + env(safe-area-inset-bottom, 0px)); width: calc(100% - 1.25rem); padding: .875rem; }
+    h2 { font-size: 1.0625rem; }
+    p { font-size: .8125rem; margin: .3rem 0 .65rem; }
+    button { font-size: .8125rem; }
+    :global(body:has(#analytics-choice:not([hidden])) .wa-fab) {
+      bottom: calc(var(--choice-height, 12rem) + 1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media print { section { display: none; } }
+</style>

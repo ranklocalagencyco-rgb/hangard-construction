@@ -7,6 +7,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
+import AnalyticsChoice from "../components/AnalyticsChoice.astro";
 import { site } from "../lib/site";
 
 interface Props {
@@ -83,6 +84,7 @@ const graph = jsonLd ? JSON.stringify({ "@context": "https://schema.org", "@grap
     </main>
     <Footer />
     <WhatsAppButton enquiry={enquiry} />
+    <AnalyticsChoice />
 
     <script>
       // Sticky nav: solidify on scroll
