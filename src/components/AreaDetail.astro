@@ -24,12 +24,21 @@ const leadServices = area.leadServices.map((k) => getService(k)!).filter(Boolean
 const nearby = area.nearby
   .map((slug) => getAreaMeta(slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
-const [galA, galB, galC] = area.galleryImages;
+const isWatford = area.slug === "watford";
+// The area template draws on a shared image pool. Describe the image without assigning it a location.
+const watfordPhotos: Record<string, string> = {
+  "p05.png": "Builders checking levels and plans beside full-height windows",
+  "p18.png": "Brick house with a dormer and a glazed extension overlooking the garden",
+  "p07.png": "Flat-roofed rear extension with full-height glazing facing the lawn",
+  "p12.png": "Glazed side extension on a two-storey brick house",
+  "p29.png": "Checking the floor plan beside fitted oak-coloured cabinets",
+};
+const description = (file: string, fallback: string) => isWatford ? (watfordPhotos[file] ?? "") : fallback;
 ---
 <!-- Hero -->
 <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
   <div class="absolute inset-0 z-0 opacity-45">
-    <Image src={projectImage(area.heroImage)} alt={`Project in ${area.name}`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+    <Image src={projectImage(area.heroImage)} alt={description(area.heroImage, `Project in ${area.name}`)} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
   </div>
   <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.94), rgba(22,29,36,.62))"></div>
   <div class="absolute top-20 inset-x-0 z-20">
@@ -68,9 +77,9 @@ const [galA, galB, galC] = area.galleryImages;
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7">
         <Eyebrow class="mb-4">Construction & renovation in {area.name}</Eyebrow>
-        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6">Your local builder in {area.name}</h2>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6">{isWatford ? "What building work do you take on in Watford?" : `Your local builder in ${area.name}`}</h2>
         <div class="space-y-5 font-body text-body-md text-slate max-w-2xl">
-          {area.intro.map((p) => <p>{p}</p>)}
+          {(isWatford ? area.intro.slice(0, 1) : area.intro).map((p) => <p>{p}</p>)}
         </div>
         <div class="mt-8 flex flex-wrap gap-3">
           {leadServices.map((s) => (
@@ -79,10 +88,15 @@ const [galA, galB, galC] = area.galleryImages;
             </a>
           ))}
         </div>
+        {isWatford && (
+          <div class="mt-6 space-y-5 font-body text-body-md text-slate max-w-2xl">
+            {area.intro.slice(1).map((p) => <p>{p}</p>)}
+          </div>
+        )}
       </div>
       <div class="lg:col-span-5">
         <div class="aspect-[4/5] border border-stone overflow-hidden">
-          <Image src={projectImage(area.overviewImage.src)} alt={area.overviewImage.alt} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          <Image src={projectImage(area.overviewImage.src)} alt={description(area.overviewImage.src, area.overviewImage.alt)} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
         </div>
       </div>
     </div>
@@ -173,14 +187,17 @@ const [galA, galB, galC] = area.galleryImages;
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
       <div class="max-w-xl">
         <Eyebrow class="mb-4">Selected work</Eyebrow>
-        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Recent projects near {area.name}</h2>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">{isWatford ? "Extension ideas and interior details" : `Recent projects near ${area.name}`}</h2>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {[galA, galB, galC].map((g) => (
-        <div class="aspect-[4/5] border border-stone overflow-hidden">
-          <Image src={projectImage(g)} alt={`Recent project near ${area.name}`} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
-        </div>
+      {area.galleryImages.map((g) => (
+        <figure>
+          <div class="aspect-[4/5] border border-stone overflow-hidden">
+            <Image src={projectImage(g)} alt={description(g, `Recent project near ${area.name}`)} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          {isWatford && watfordPhotos[g] && <figcaption aria-hidden="true" class="mt-3 font-body text-body-md text-slate">{watfordPhotos[g]}</figcaption>}
+        </figure>
       ))}
     </div>
   </Container>
