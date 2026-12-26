@@ -33,7 +33,20 @@ const watfordPhotos: Record<string, string> = {
   "p12.png": "Glazed side extension on a two-storey brick house",
   "p29.png": "Checking the floor plan beside fitted oak-coloured cabinets",
 };
-const description = (file: string, fallback: string) => isWatford ? (watfordPhotos[file] ?? "") : fallback;
+const isSharedPhotoArea = area.slug === "chesham" || area.slug === "rickmansworth";
+// These examples are selected from the shared image pool. Do not imply a job location without verification.
+const sharedPhotoDescriptions: Record<string, string> = {
+  "p29.png": "Person holding plans beside oak-coloured kitchen units",
+  "p06.png": "Two-storey house with a dark-clad glazed rear extension",
+  "p33.png": "Hands setting paving blocks into a patio",
+  "p37.png": "Bathroom with tiled walls and a wall-mounted vanity",
+  "p10.png": "Brick house with a broad glazed rear extension",
+  "p04.png": "Two people looking at fitted timber shelves",
+  "p17.png": "Two people discussing plans at a table",
+  "p11.png": "Brick house with a glazed side extension",
+  "p26.png": "Brick house with a wide glazed extension facing the lawn",
+};
+const description = (file: string, fallback: string) => isWatford ? (watfordPhotos[file] ?? "") : isSharedPhotoArea ? (sharedPhotoDescriptions[file] ?? "") : fallback;
 ---
 <!-- Hero -->
 <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
@@ -186,8 +199,8 @@ const description = (file: string, fallback: string) => isWatford ? (watfordPhot
   <Container>
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
       <div class="max-w-xl">
-        <Eyebrow class="mb-4">Selected work</Eyebrow>
-        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">{isWatford ? "Extension ideas and interior details" : `Recent projects near ${area.name}`}</h2>
+        <Eyebrow class="mb-4">{isSharedPhotoArea ? "Examples" : "Selected work"}</Eyebrow>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">{isWatford ? "Extension ideas and interior details" : isSharedPhotoArea ? "Building and renovation ideas" : `Recent projects near ${area.name}`}</h2>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
