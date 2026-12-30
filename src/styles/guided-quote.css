@@ -27,6 +27,9 @@
   border-top-color: var(--color-brass);
   box-shadow: 0 10px 32px rgba(22,29,36,.06);
 }
+.wa-fab.q-overlap, .wa-fab.q-compact > span:first-child { visibility: hidden; }
+.wa-fab.q-compact { pointer-events: none; }
+.wa-fab.q-compact:not(.q-overlap) > span:last-child { pointer-events: auto; }
 .hg-quote [hidden] { display: none !important; }
 .hg-quote h2 {
   font: 600 clamp(25px,5.5cqi,32px)/1.14 var(--font-heading);

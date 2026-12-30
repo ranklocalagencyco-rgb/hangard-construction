@@ -1,8 +1,10 @@
 // The first six routes have a visual tile. Every route supports an undecided customer.
+// Values match the contact page prefill API. Labels are customer-facing.
 export const projects = [
   {
     "slug": "extensions",
     "label": "House extension",
+    "value": "House Extension",
     "image": "p03.png",
     "question": "What kind of extension?",
     "options": [
@@ -17,6 +19,7 @@ export const projects = [
   {
     "slug": "loft-conversions",
     "label": "Loft conversion",
+    "value": "Loft Conversion",
     "image": "loft-bedroom.png",
     "question": "How will you use the loft?",
     "options": [
@@ -32,6 +35,7 @@ export const projects = [
   {
     "slug": "renovations",
     "label": "Home renovation",
+    "value": "Home Renovation",
     "image": "renovation-media-wall-living-room.png",
     "question": "What would you like to change?",
     "options": [
@@ -47,6 +51,7 @@ export const projects = [
   {
     "slug": "kitchens",
     "label": "Kitchen",
+    "value": "Kitchen",
     "image": "kitchen-orangery-island.png",
     "question": "What’s on your kitchen wishlist?",
     "options": [
@@ -62,6 +67,7 @@ export const projects = [
   {
     "slug": "bathrooms",
     "label": "Bathroom",
+    "value": "Bathroom",
     "image": "bathroom-copper-bath-centred.png",
     "question": "What’s on your bathroom wishlist?",
     "options": [
@@ -77,6 +83,7 @@ export const projects = [
   {
     "slug": "basement-conversions",
     "label": "Basement conversion",
+    "value": "Basement Conversion",
     "image": "basement-living-room.png",
     "question": "How will you use the basement?",
     "options": [
@@ -92,6 +99,7 @@ export const projects = [
   {
     "slug": "roofing",
     "label": "Roofing",
+    "value": "Roofing",
     "image": null,
     "question": "What roofing work do you need?",
     "options": [
@@ -107,6 +115,7 @@ export const projects = [
   {
     "slug": "electrical",
     "label": "Electrical",
+    "value": "Electrical",
     "image": null,
     "question": "What electrical work do you need?",
     "options": [
@@ -121,6 +130,7 @@ export const projects = [
   {
     "slug": "patios-driveways",
     "label": "Driveway or patio",
+    "value": "Driveway / Patio",
     "image": null,
     "question": "Which space are you improving?",
     "options": [
@@ -135,6 +145,7 @@ export const projects = [
   {
     "slug": "landscaping",
     "label": "Landscaping",
+    "value": "Landscaping",
     "image": null,
     "question": "What do you have in mind?",
     "options": [
@@ -150,6 +161,7 @@ export const projects = [
   {
     "slug": "property-maintenance",
     "label": "Property maintenance",
+    "value": "Property Maintenance",
     "image": null,
     "question": "What needs attention?",
     "options": [
@@ -164,6 +176,7 @@ export const projects = [
   {
     "slug": "plumbing-heating",
     "label": "Plumbing and heating",
+    "value": "Plumbing & Heating",
     "image": null,
     "question": "What do you need help with?",
     "options": [
@@ -178,6 +191,7 @@ export const projects = [
   {
     "slug": "other",
     "label": "Other or unsure",
+    "value": "Other / not sure",
     "image": null,
     "question": "Where are you with your plans?",
     "options": [

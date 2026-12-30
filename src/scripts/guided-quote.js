@@ -52,7 +52,7 @@ function initQuote(form) {
   const scope = one("[data-scope]");
   const callback = field("Best time to call");
   const unsure = "Not sure yet";
-  const project = () => projects.find(item => item.label === field("type").value);
+  const project = () => projects.find(item => item.value === field("type").value);
   let step = 0;
   let unlocked = 0;
   let busy = false;
@@ -113,7 +113,7 @@ function initQuote(form) {
 
   function displayProject(item) {
     if (item !== project()) selected.clear();
-    field("type").value = item.label;
+    field("type").value = item.value;
     for (const card of all("[data-service]"))
       card.setAttribute("aria-pressed", String(card.dataset.service === item.slug));
     one("#hg-scope").textContent = item.question;
@@ -234,7 +234,7 @@ function initQuote(form) {
       return block;
     }
     const value = name => field(name).value.trim();
-    group("Project", 0, [value("type"), value("area")]);
+    group("Project", 0, [project()?.label, value("area")]);
     const details = group("Details", 1, [scope.value, "Start · " + value("Ideal start"), "Budget · " + value("Budget"), value("message")]);
     if (photos.length) {
       const gallery = node("div", "", "q-thumbs");
@@ -335,7 +335,11 @@ function initQuote(form) {
     callback.value = button.textContent;
     for (const item of callOptions) item.setAttribute("aria-pressed", String(item === button));
   };
-  form.addEventListener("input", () => { clearError(); updateWindow(); });
+  form.addEventListener("input", () => {
+    clearError();
+    updateWindow();
+    if (step === 3) review();
+  });
   form.addEventListener("submit", event => {
     // Only the final explicit submit is allowed through to the existing analytics and email flow.
     if (busy || sending || step !== 3 || event.submitter !== send || ![0, 1, 2].every(validate)) {
@@ -371,6 +375,16 @@ function initQuote(form) {
     send.disabled = false;
     resetSending();
   }
+  // Contact links and the site's quote tool can prefill before or after hydration.
+  field("type").addEventListener("change", () => {
+    if (busy || sending) return;
+    const item = project();
+    selected.clear();
+    editing = false;
+    unlocked = 0;
+    if (item) displayProject(item);
+    go(item ? 1 : 0, false);
+  });
   const initial = project();
   if (initial) displayProject(initial);
   updateWindow();
@@ -381,4 +395,35 @@ function initQuote(form) {
   go(initial ? 1 : 0, false);
 }
 
-document.querySelectorAll("form.hg-quote").forEach(initQuote);
+const forms = [...document.querySelectorAll("form.hg-quote")];
+forms.forEach(initQuote);
+
+// Keep the fixed WhatsApp control available whenever it clears the form.
+// On wider screens only its label may overlap, so keep the icon there.
+const chat = document.querySelector(".wa-fab");
+if (chat && forms.length) {
+  let pending = false;
+  const updateChat = () => {
+    pending = false;
+    const button = chat.getBoundingClientRect();
+    const icon = chat.lastElementChild.getBoundingClientRect();
+    const rects = forms.map(form => form.getBoundingClientRect());
+    const overlaps = r => rects.some(f => r.left < f.right + 4 && r.right > f.left - 4 &&
+      r.top < f.bottom + 4 && r.bottom > f.top - 4);
+    chat.classList.toggle("q-overlap", overlaps(icon));
+    chat.classList.toggle("q-compact", overlaps(button));
+  };
+  const schedule = () => {
+    if (!pending) requestAnimationFrame(updateChat);
+    pending = true;
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule);
+    for (const form of forms) observer.observe(form);
+    observer.observe(chat);
+  }
+  updateChat();
+}

@@ -49,9 +49,9 @@ const preview = process.env.VERCEL_ENV === "preview";
   <div class="q-body" data-body>
     <section data-step>
       <label data-fallback>Project type
-        <select name="type" required toolparamdescription="The type of building work.">
+        <select id={prefix + "-type"} name="type" required toolparamdescription="The type of building work.">
           <option value="">Select a project</option>
-          {projects.map(p => <option value={p.label} selected={p.slug === project}>{p.label}</option>)}
+          {projects.map(p => <option value={p.value} selected={p.slug === project}>{p.label}</option>)}
         </select>
       </label>
       <div data-enhanced hidden>
@@ -84,7 +84,7 @@ const preview = process.env.VERCEL_ENV === "preview";
       </div>
       <div class="q-fields">
         <label class="q-wide">Postcode or area
-          <input name="area" autocomplete="postal-code" placeholder="e.g. Ealing, W5" maxlength="80" toolparamdescription="The area where the work will take place." />
+          <input id={prefix + "-area"} name="area" required autocomplete="postal-code" placeholder="e.g. Ealing, W5" maxlength="80" toolparamdescription="The area where the work will take place." />
         </label>
         <label>Ideal start
           <select name="Ideal start">
@@ -99,7 +99,7 @@ const preview = process.env.VERCEL_ENV === "preview";
           </select>
         </label>
         <label class="q-wide">Your project <span>Optional</span>
-          <textarea name="message" rows="2" maxlength="1500" placeholder="Tell us a little about your plans." toolparamdescription="Additional project details."></textarea>
+          <textarea id={prefix + "-msg"} name="message" rows="2" maxlength="1500" placeholder="Tell us a little about your plans." toolparamdescription="Additional project details."></textarea>
         </label>
         <div class="q-wide q-drop" data-photos hidden>
           <div class="q-row">
@@ -120,13 +120,13 @@ const preview = process.env.VERCEL_ENV === "preview";
       </div>
       <div class="q-fields">
         <label class="q-wide">Full name
-          <input name="name" autocomplete="name" required maxlength="90" placeholder="Your name" toolparamdescription="Your full name." />
+          <input id={prefix + "-name"} name="name" autocomplete="name" required maxlength="90" placeholder="Your name" toolparamdescription="Your full name." />
         </label>
         <label>Phone {contact && <span>Optional</span>}
-          <input type="tel" name="phone" autocomplete="tel" required={!contact} maxlength="32" placeholder="Your phone number" toolparamdescription="Your phone number." />
+          <input type="tel" id={prefix + "-phone"} name="phone" autocomplete="tel" required={!contact} maxlength="32" placeholder="Your phone number" toolparamdescription="Your phone number." />
         </label>
         <label>Email {!contact && <span>Optional</span>}
-          <input type="email" name="email" autocomplete="email" required={contact} maxlength="200" placeholder="you@example.com" toolparamdescription="Your email address." />
+          <input type="email" id={prefix + "-email"} name="email" autocomplete="email" required={contact} maxlength="200" placeholder="you@example.com" toolparamdescription="Your email address." />
         </label>
       </div>
       <div data-window hidden>
