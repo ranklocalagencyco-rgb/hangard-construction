@@ -44,7 +44,7 @@ export const services: Service[] = [
       { src: "p13.png", alt: "Double-storey side extension on a period West London home" },
     ],
     faqs: [
-      { q: "How much does a house extension cost in West London?", a: "It depends on size, structure and finish. A single-storey rear extension typically starts well into five figures, with double-storey and wrap-around projects costing more. We give a clear, written quote after a survey." },
+      { q: "How much does a house extension cost in West London?", a: "For a 20 m² single-storey rear extension, our guide ranges are £52,800 to £62,400 for a straightforward build, £62,400 to £76,800 for a standard specification and £76,800 to £96,000 or more for premium work. These examples include a 20% VAT allowance. Kitchen fit-out, professional fees and approvals are separate. We confirm the scope and total in writing after a site visit." },
       { q: "Do I need planning permission for an extension?", a: "Many extensions fall under permitted development, but size, height and conservation status all matter. We advise early and prepare any planning or building-regs applications for you." },
       { q: "How long does a single-storey extension take?", a: "Most single-storey extensions take around 10–16 weeks on site, depending on groundworks, structure and finish. We give you a programme before we start." },
       { q: "Will an extension add value to my home?", a: "A well-designed extension that improves how the whole house works usually adds value, particularly kitchen and open-plan projects. We design for liveability first, which is what buyers pay for." },

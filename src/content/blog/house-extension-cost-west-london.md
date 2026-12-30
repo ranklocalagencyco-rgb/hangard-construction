@@ -1,12 +1,12 @@
 ---
 title: "How much does a house extension cost in West London?"
 seoTitle: "House Extension Costs in West London | 2026 Guide"
-description: "Work out an initial build budget for a 15, 20 or 25 m² rear extension in West London, then check what the quote covers before you commit."
-summary: "Hangard’s 2026 guide price for a single-storey rear extension in West London is £2,500 to £3,500 per m² before VAT and fit-out. For 20 m², that gives a starting build budget of £50,000 to £70,000."
+description: "Compare straightforward, standard and premium rear extension costs in West London, with 20 m² examples, VAT allowances and a checklist for your quote."
+summary: "For a 20 m² single-storey rear extension in West London, allow £52,800 to £62,400 for a straightforward build or £62,400 to £76,800 for a standard specification. These examples include a 20% VAT allowance and exclude the kitchen."
 category: "Extensions"
 pubDate: 2026-05-12
 dateModified: 2026-12-30
-readTime: "3 min"
+readTime: "4 min"
 author: "Hangard Construction"
 heroImage: "p13.png"
 heroImageAlt: "Two-storey glazed extension with dark window frames"
@@ -20,19 +20,47 @@ faqs:
     a: "Compare the total cost and usable space of each finished option. Stairs, sloping ceilings, kitchen fittings and structural openings can make two similar floor areas work very differently."
 ---
 
-## What does the extra metre cost?
+## Which price range fits my extension?
 
-Imagine a house with a five-metre-wide rear wall. An extension three metres deep would add roughly 15 m². Taking it out another metre adds 5 m², or **£12,500 to £17,500** at the guide rate. Before spending that extra money, mark the table, chairs and route to the garden on a plan.
+For a five-metre-wide extension that projects four metres into the garden, you’re adding 20 m². Here’s how the same footprint can vary with the design.
 
-These examples use the same rate throughout. They illustrate the arithmetic for a straightforward rear addition. A site survey and specification will give you a price for your own home.
-
-| Floor area | Build before VAT and fit-out |
+| Build specification | 20 m² with 20% VAT |
 | --- | --- |
-| 15 m² | £37,500 to £52,500 |
-| 20 m² | £50,000 to £70,000 |
-| 25 m² | £62,500 to £87,500 |
+| Straightforward | £52,800 to £62,400 |
+| Standard | £62,400 to £76,800 |
+| Premium | £76,800 to £96,000 or more |
 
-A side return involves different work along the boundary. A second storey introduces another floor, a staircase layout and additional structural loads. Ask for a separate design and price for each option.
+These are guide prices for the build. Allow separately for kitchen units, appliances and fitting, professional fees and approvals. The examples use [20% VAT](https://www.gov.uk/vat-builders) for budgeting. Your written quote will confirm the applicable VAT, the work included and the total price.
+
+### Straightforward extension
+
+**£2,640 to £3,120 per m² with 20% VAT** (£2,200 to £2,600 before VAT).
+
+Think of a rectangular addition with a simple roof, French doors and easy access to the garden. Keeping the existing opening or limiting its width can help keep steelwork costs down.
+
+### Standard specification
+
+**£3,120 to £3,840 per m² with 20% VAT** (£2,600 to £3,200 before VAT).
+
+A wider opening into the kitchen, a rooflight above the dining table or larger garden doors can move a project into this range. If you’re comparing quotes, check the glazing allowance and how much work each builder has allowed for in the original room.
+
+### Premium specification
+
+**£3,840 to £4,800 per m² or more with 20% VAT** (£3,200 to £4,000 or more before VAT).
+
+A long span of structural steel, a glazed roof or bespoke sliding doors can take the build above this range. Ask for these items to be priced individually so you can see what each choice adds.
+
+## What does an extra metre of depth cost?
+
+With a five-metre-wide rear wall, going from three to four metres deep adds 5 m². At the standard rate, that adds roughly **£15,600 to £19,200 including 20% VAT**. Mark out your dining table, pull the chairs back and walk the route to the garden before deciding how much depth you need.
+
+| Standard build | With 20% VAT |
+| --- | --- |
+| 15 m² (5 m × 3 m) | £46,800 to £57,600 |
+| 20 m² (5 m × 4 m) | £62,400 to £76,800 |
+| 25 m² (5 m × 5 m) | £78,000 to £96,000 |
+
+These estimates multiply floor area by the guide rates. Fixed costs, such as setting up the site, can make smaller builds more expensive per square metre. Ask for a separate price for a side return, wraparound or second storey.
 
 ## Why can two 20 m² quotes differ?
 
