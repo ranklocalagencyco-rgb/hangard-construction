@@ -65,17 +65,17 @@ const ctaHeading =
   </div>
   <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
     <Container>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-end">
-        <div class="lg:col-span-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-center">
+        <div class="lg:col-span-6">
           <Eyebrow dark class="mb-5">{heroEyebrow}</Eyebrow>
           <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold mb-6" style="text-wrap:balance">{m.h1}</h1>
           <p class="font-body text-body-lg text-bone/80 max-w-xl">{m.lead}</p>
-          <div class="mt-9 flex flex-col sm:flex-row gap-4">
+          <div class="mt-9 flex flex-col sm:flex-row flex-wrap gap-4">
             <Button href="#hf-form" variant="brass">Get a free quote</Button>
             <Button href="#services" variant="outline-bone">{browseLabel[silo]}</Button>
           </div>
         </div>
-        <div class="lg:col-span-5 lg:col-start-8">
+        <div class="lg:col-span-6">
           <HeroForm context={silos[silo].label} />
         </div>
       </div>
