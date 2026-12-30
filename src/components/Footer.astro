@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       </a>
       <h2 class="font-eyebrow text-eyebrow uppercase text-brass mb-6">Contact</h2>
       <address class="not-italic space-y-3.5 text-body-md leading-6 text-bone/65 mb-6">
-        <p>Postal address only<br />{site.addressLines[0]}<br />{site.addressLines[1]}<br />{site.addressLines[2]}</p>
+        <p>{site.addressLines[0]}<br />{site.addressLines[1]}<br />{site.addressLines[2]}</p>
         <p><a href={`tel:${site.phoneHref}`} class="hover:text-brass transition-colors">{site.phoneDisplay}</a></p>
         <p class="break-words"><a href={`mailto:${site.email}`} class="hover:text-brass transition-colors">{site.email}</a></p>
         <p class="text-bone/60 text-caption">{site.hours}</p>
