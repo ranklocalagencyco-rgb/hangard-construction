@@ -1,6 +1,8 @@
 import type { Area, FAQ } from "../lib/types";
 import { areasMeta, type AreaMeta } from "./areas-meta";
 import { regions } from "../lib/site";
+import { imageDescription } from "./building-ideas";
+import { localPages } from "./local-pages";
 import narrativesJson from "./area-narratives.json";
 
 interface Narrative {
@@ -15,12 +17,12 @@ function buildFaqs(m: AreaMeta): FAQ[] {
   return [
     {
       q: `Do you cover ${m.name}?`,
-      a: `Yes. ${m.name} is within our core coverage across West London and the Home Counties, and we take on extension, conversion, renovation and maintenance projects there regularly.`,
+      a: `Yes. ${m.name} is within our core coverage across West London and the Home Counties, and we take on extension, conversion, renovation and maintenance projects there.`,
     },
     {
       q: `Are you local to ${m.name} and where are you based?`,
       a: isHQ
-        ? `Yes. Harefield is our home town and where our office is. We cover Harefield and the surrounding area as standard.`
+        ? `Yes. We’re based in Harefield and visit you at your property by appointment.`
         : `We're based in Harefield, within easy reach of ${m.name}. We cover ${m.name} and the surrounding area as standard.`,
     },
     {
@@ -28,8 +30,8 @@ function buildFaqs(m: AreaMeta): FAQ[] {
       a: `Yes. We prepare and manage planning and building-regulations applications with ${m.council} on your behalf, as part of our design-and-build service.`,
     },
     {
-      q: `Can you share references from recent ${m.name} projects?`,
-      a: `Yes. Once we've discussed your project we're happy to share references and examples of comparable work in and around ${m.name}.`,
+      q: `What should I send for a quote in ${m.name}?`,
+      a: `Start with your postcode and a short description of the rooms you want to change. Photos of the space and the access to your property help us plan a visit.`,
     },
   ];
 }
@@ -49,7 +51,7 @@ function toArea(m: AreaMeta): Area {
       : `Builders & Renovation in ${m.name}`,
     lead: `Premium construction and renovation in ${m.name}. Extensions, loft and basement conversions, kitchens, bathrooms and full refurbishments, managed end to end from our Harefield base.`,
     heroImage: m.heroImage,
-    overviewImage: { src: m.overviewImage, alt: `Recent project in ${m.name}` },
+    overviewImage: { src: m.overviewImage, alt: imageDescription(m.overviewImage) },
     intro: n.intro,
     leadServices: m.leadServices,
     localKnowledge: n.localKnowledge,
@@ -58,6 +60,7 @@ function toArea(m: AreaMeta): Area {
     nearby: m.nearby,
     galleryImages: m.galleryImages,
     guides: m.guides,
+    ...localPages[m.slug],
   };
 }
 

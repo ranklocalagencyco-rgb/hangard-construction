@@ -58,9 +58,15 @@ const graph = postGraph({
         <span class="text-ink">{d.title}</span>
       </nav>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:items-center">
-        <div class="lg:col-span-7">
+        <div class={d.summary ? "lg:col-span-10" : "lg:col-span-7"}>
           <Eyebrow class="mb-5">{d.category}</Eyebrow>
           <h1 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-6" style="text-wrap:balance">{d.title}</h1>
+          {d.summary && (
+            <div class="max-w-[68ch] mb-6">
+              <p class="font-body text-body-lg text-ink">{d.summary}</p>
+              <a class="mt-4 inline-block font-body text-body-md text-brass-deep underline underline-offset-4" href="#hf-form">Ask for a quote for your home</a>
+            </div>
+          )}
           <div class="flex flex-wrap items-center gap-3 font-caption text-caption text-slate">
             <span>By {d.author}</span>
             <span class="w-1 h-1 rounded-full bg-brass" aria-hidden="true"></span>
@@ -69,9 +75,11 @@ const graph = postGraph({
             <span>{d.readTime} read</span>
           </div>
         </div>
-        <div class="lg:col-span-5 lg:col-start-8">
-          <HeroForm context={`Journal, ${d.category}`} intro="Planning something similar? Tell us about it and we'll be in touch within one working day." />
-        </div>
+        {!d.summary && (
+          <div class="lg:col-span-5 lg:col-start-8">
+            <HeroForm context={`Journal, ${d.category}`} intro="Planning something similar? Tell us about it and we'll be in touch within one working day." />
+          </div>
+        )}
       </div>
     </Container>
   </header>
@@ -89,6 +97,21 @@ const graph = postGraph({
       </div>
     </Container>
   </article>
+
+  {d.summary && (
+    <section class="bg-black text-bone py-14">
+      <Container>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <Eyebrow dark class="mb-4">Your project</Eyebrow>
+            <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold mb-4">What would you like to change?</h2>
+            <p class="font-body text-body-md text-bone/80">Tell us your postcode, which room needs more space and what you have in mind. We’ll contact you to discuss a visit.</p>
+          </div>
+          <HeroForm context={`Journal, ${d.category}`} class="scroll-mt-28" />
+        </div>
+      </Container>
+    </section>
+  )}
 
   <section class="py-14 md:py-20 bg-surface-low border-y border-stone">
     <Container>
@@ -109,7 +132,7 @@ const graph = postGraph({
     <FAQList heading="Frequently asked questions" faqs={d.faqs} asideText="Still have a question?" asideLinkText="Get in touch" />
   )}
 
-  <CTASection heading="Planning a project?" body="Tell us about your home and we'll arrange a site visit and a clear, written quote." />
+  {!d.summary && <CTASection heading="Planning a project?" body="Tell us about your home and we'll arrange a site visit and a clear, written quote." />}
 
   <section class="py-14 md:py-24">
     <Container>

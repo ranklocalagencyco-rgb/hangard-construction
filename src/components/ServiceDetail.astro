@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { imageDescription } from "../data/building-ideas";
 import { projectImage } from "../lib/images";
 import { serviceHref, areaHref, silos } from "../lib/site";
 import { getService } from "../data/services";
@@ -28,6 +29,13 @@ const crumbLabel =
       ? "Installations"
       : "Maintenance";
 const related = service.relatedServices.map((k) => getService(k)!).filter(Boolean);
+const localLinks: Record<string, { slug: string; label: string }> = {
+  extensions: { slug: "chorleywood", label: "Planning a home extension in Chorleywood" },
+  renovations: { slug: "ruislip", label: "Planning a renovation in Ruislip" },
+  kitchens: { slug: "eastcote", label: "Reworking a kitchen in Eastcote" },
+  "loft-conversions": { slug: "pinner", label: "Planning a loft conversion in Pinner" },
+};
+const localLink = localLinks[service.slug];
 const featured = service.featuredAreas
   .map((slug) => getAreaMeta(slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -35,7 +43,7 @@ const featured = service.featuredAreas
 <!-- Hero -->
 <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
   <div class="absolute inset-0 z-0">
-    <Image src={projectImage(service.heroImage)} alt={`Recent ${service.navLabel.toLowerCase()} project`} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+    <Image src={projectImage(service.heroImage)} alt={imageDescription(service.heroImage) || service.navLabel} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
   </div>
   <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.9), rgba(22,29,36,.5))"></div>
   <div class="absolute top-20 inset-x-0 z-20">
@@ -87,7 +95,7 @@ const featured = service.featuredAreas
       </div>
       <div class="lg:col-span-5">
         <div class="aspect-[4/5] border border-stone overflow-hidden">
-          <Image src={projectImage(service.overviewImage.src)} alt={service.overviewImage.alt} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          <Image src={projectImage(service.overviewImage.src)} alt={imageDescription(service.overviewImage.src) || service.overviewImage.alt} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
         </div>
       </div>
     </div>
@@ -112,19 +120,19 @@ const featured = service.featuredAreas
   </Container>
 </section>
 
-<!-- Selected work -->
+<!-- Illustrative photos -->
 <section class="py-14 md:py-24">
   <Container>
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
       <div class="max-w-xl">
-        <Eyebrow class="mb-4">Selected work</Eyebrow>
-        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Recent {service.navLabel.toLowerCase()}</h2>
+        <Eyebrow class="mb-4">Design ideas</Eyebrow>
+        <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">{service.navLabel} in pictures</h2>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {service.gallery.map((g) => (
         <div class="aspect-[4/5] border border-stone overflow-hidden">
-          <Image src={projectImage(g.src)} alt={g.alt} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          <Image src={projectImage(g.src)} alt={imageDescription(g.src) || g.alt} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
         </div>
       ))}
     </div>
@@ -138,6 +146,7 @@ const featured = service.featuredAreas
       <Eyebrow dark class="mb-4">Where we work</Eyebrow>
       <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold mb-5">{service.navLabel} across the region</h2>
       <p class="font-body text-body-md text-bone/65">A few of the areas we cover for {service.navLabel.toLowerCase()}. See all 36 on our areas page.</p>
+      {localLink && <a href={areaHref(localLink.slug)} class="mt-5 inline-block text-brass underline underline-offset-4 hover:text-bone">{localLink.label}</a>}
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {featured.map((a) => (

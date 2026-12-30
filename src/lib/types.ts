@@ -59,6 +59,7 @@ export interface Area {
   lead: string;
   heroImage: string;
   overviewImage: ImageRef;
+  overviewHeading?: string;
   /** opening "local builder in {area}" paragraphs */
   intro: string[];
   /** service keys ("silo/slug") to feature as most-in-demand here */
@@ -70,7 +71,7 @@ export interface Area {
   faqs: FAQ[];
   /** nearby area slugs */
   nearby: string[];
-  /** filenames for the "recent projects near {area}" strip */
+  /** filenames for the shared design ideas gallery */
   galleryImages: string[];
   /** related Journal post slugs (reverse links to the blog) */
   guides: string[];

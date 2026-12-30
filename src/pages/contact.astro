@@ -17,7 +17,7 @@ const usefulLinks = [
 ---
 <BaseLayout
   title="Contact Hangard Construction | Free Quotes & Surveys"
-  description="Request a free, no-obligation quote for extensions, conversions, renovations & maintenance across West London. Site survey within one working day."
+  description="Request a free, no-obligation quote for extensions, conversions, renovations & maintenance across West London. Arrange a visit at your property."
   jsonLd={contactGraph()}
 >
   <header class="pt-32 pb-10 bg-bone border-b border-stone">
@@ -25,7 +25,7 @@ const usefulLinks = [
       <div class="max-w-3xl">
         <Eyebrow class="mb-5">Contact</Eyebrow>
         <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-ink mb-5" style="text-wrap:balance">Request a quote</h1>
-        <p class="font-body text-body-lg text-slate max-w-xl">Tell us about your project. We'll arrange a site visit and send a clear, written quote, usually within one working day.</p>
+        <p class="font-body text-body-lg text-slate max-w-xl">Tell us about your project. We’ll get in touch to discuss your plans and arrange a visit at your property.</p>
       </div>
     </Container>
   </header>
@@ -49,8 +49,9 @@ const usefulLinks = [
               <a href={`mailto:${site.email}`} class="font-body text-body-md text-ink hover:text-brass transition-colors break-words">{site.email}</a>
             </div>
             <div class="border-t border-stone pt-6">
-              <h2 class="font-eyebrow text-eyebrow uppercase text-brass-deep mb-3">Visit / post</h2>
+              <h2 class="font-eyebrow text-eyebrow uppercase text-brass-deep mb-3">Postal address only</h2>
               <address class="not-italic font-body text-body-md text-slate">{site.addressLines[0]}<br />{site.addressLines[1]}<br />{site.addressLines[2]}</address>
+              <p class="mt-2 font-body text-body-md text-slate">We visit you at your property by appointment. We do not receive visitors at our Harefield base.</p>
             </div>
             <div class="border-t border-stone pt-6">
               <h2 class="font-eyebrow text-eyebrow uppercase text-brass-deep mb-3">Hours</h2>

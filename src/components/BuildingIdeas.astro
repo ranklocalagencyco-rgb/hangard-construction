@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
+import { buildingIdeas, imageDescription } from "../data/building-ideas";
+import { projectImage } from "../lib/images";
+import { areaHref } from "../lib/site";
+---
+<section class="py-14 md:py-24">
+  <Container>
+    <Eyebrow class="mb-4">Design ideas</Eyebrow>
+    <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-10">What would you change about your home?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {buildingIdeas.map((idea) => (
+        <a href={idea.href} class="group block">
+          <div class="aspect-[4/5] border border-stone overflow-hidden mb-4">
+            <Image src={projectImage(idea.src)} alt={imageDescription(idea.src)} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <span class="flex items-baseline justify-between gap-3 font-heading text-headline-sm text-ink group-hover:text-brass-deep">
+            {idea.title}<span aria-hidden="true">&rarr;</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-body text-body-md text-slate">
+      <span>Explore building services in</span>
+      {["Ealing", "Richmond", "Beaconsfield"].map((town) => (
+        <a href={areaHref(town.toLowerCase())} class="text-ink underline underline-offset-4 hover:text-brass-deep">{town}</a>
+      ))}
+    </div>
+  </Container>
+</section>

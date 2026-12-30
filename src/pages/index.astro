@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import BuildingIdeas from "../components/BuildingIdeas.astro";
+import { imageDescription } from "../data/building-ideas";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/Container.astro";
 import Eyebrow from "../components/Eyebrow.astro";
@@ -11,11 +13,12 @@ import TrustStrip from "../components/TrustStrip.astro";
 import AreasBand from "../components/AreasBand.astro";
 import FormSubmitFields from "../components/FormSubmitFields.astro";
 import { projectImage } from "../lib/images";
-import { areaHref, site } from "../lib/site";
+import { site } from "../lib/site";
 import { formSubmit } from "../lib/forms";
 import { getService } from "../data/services";
 import { homeGraph } from "../lib/schema";
 
+const preview = process.env.VERCEL_ENV === "preview";
 const featured = [
   "services/extensions",
   "services/loft-conversions",
@@ -24,12 +27,6 @@ const featured = [
   "installations/bathrooms",
   "maintenance/landscaping",
 ].map((k) => getService(k)!);
-
-const recent = [
-  { src: "p03.png", title: "Side-return extension", slug: "ealing", area: "Ealing" },
-  { src: "p30.png", title: "Mansard loft conversion", slug: "richmond", area: "Richmond" },
-  { src: "p07.png", title: "Full house renovation", slug: "beaconsfield", area: "Beaconsfield" },
-];
 
 const inputClass =
   "w-full h-[52px] px-4 rounded-md bg-surface border border-stone text-ink placeholder:text-slate/60 focus:border-ink focus:ring-2 focus:ring-brass outline-none transition";
@@ -48,7 +45,7 @@ const labelClass =
   <!-- Hero -->
   <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px]">
     <div class="absolute inset-0 z-0">
-      <Image src={projectImage("p16.png")} alt="Recent Hangard Construction project" width={1920} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+      <Image src={projectImage("p16.png")} alt={imageDescription("p16.png")} width={1920} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
     </div>
     <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.94) 0%, rgba(22,29,36,.72) 32%, rgba(22,29,36,.45) 65%, rgba(22,29,36,.28) 100%)"></div>
     <div class="relative z-20 w-full pt-36 md:pt-32 pb-12 md:pb-16">
@@ -56,11 +53,11 @@ const labelClass =
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 items-center">
           <div class="lg:col-span-6" style="text-shadow:0 2px 16px rgba(22,29,36,.9)">
             <Eyebrow dark class="mb-5">Construction & Renovation · West London</Eyebrow>
-            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-bone mb-6" style="text-wrap:balance">Crafting exceptional homes across West London.</h1>
-            <p class="font-body text-body-lg text-bone/85 mb-9 max-w-xl">Bespoke extensions, loft conversions and full renovations, designed, engineered and built by one accountable team and finished to an exacting standard.</p>
+            <h1 class="font-heading text-headline-xl-mobile md:text-headline-xl font-semibold text-bone mb-6" style="text-wrap:balance">Home extensions, loft conversions and renovations across West London.</h1>
+            <p class="font-body text-body-lg text-bone/85 mb-9 max-w-xl">Based in Harefield, we manage your build from the first site visit to the final fitting. Tell us what you want to change and where you live.</p>
             <div class="flex flex-col sm:flex-row flex-wrap gap-4">
-              <Button href="/services" variant="brass" class="h-[54px]">View our services</Button>
-              <Button href="/about" variant="outline-bone" class="h-[54px]">How we work</Button>
+              <Button href="#hf-form" variant="brass" class="h-[54px]">Get a free quote</Button>
+              <Button href="/services" variant="outline-bone" class="h-[54px]">View our services</Button>
             </div>
           </div>
           <div class="lg:col-span-6">
@@ -95,15 +92,15 @@ const labelClass =
     <Container>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5">
-          <Eyebrow class="mb-4">Our philosophy</Eyebrow>
-          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-8">Crafted. Assured. Refined.</h2>
-          <blockquote class="font-heading text-headline-md italic text-ink/85 border-l-2 border-brass pl-6 mb-8">"We approach every build with the discipline of an architect and the precision of a master craftsman."</blockquote>
-          <p class="font-body text-body-md text-slate mb-8 max-w-md">Hangard Construction bridges the gap between ambitious design and flawless execution. We manage complex structural works with rigorous attention to detail, keeping you informed at every stage and your home protected throughout.</p>
+          <Eyebrow class="mb-4">Working with Hangard</Eyebrow>
+          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink mb-8">Who will look after your build?</h2>
+          <p class="font-body text-body-md text-slate mb-5 max-w-md">Daniel Gardner is our Project Director. Oliver Hancock is our Site Director. Between them, they look after the project from the first conversation to handover.</p>
+          <p class="font-body text-body-md text-slate mb-8 max-w-md">A postcode and a short description are enough to get started. If you have photos, you can add them to the quote form.</p>
           <Button href="/about" variant="outline-ink">Read our approach</Button>
         </div>
         <div class="lg:col-span-6 lg:col-start-7 relative">
           <div class="aspect-[4/5] border border-stone overflow-hidden relative z-10">
-            <Image src={projectImage("p23.png")} alt="Craftsmanship detail photo" width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+            <Image src={projectImage("p23.png")} alt={imageDescription("p23.png")} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
           </div>
           <div class="hidden md:block absolute -bottom-6 -left-6 w-2/3 h-2/3 border border-stone bg-bone z-0"></div>
         </div>
@@ -114,33 +111,7 @@ const labelClass =
   <!-- Areas -->
   <AreasBand />
 
-  <!-- Recent projects -->
-  <section class="py-14 md:py-24">
-    <Container>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-xl">
-          <Eyebrow class="mb-4">Selected work</Eyebrow>
-          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Recent projects</h2>
-        </div>
-        <p class="font-body text-body-md text-slate max-w-sm">A snapshot of homes we've extended, converted and renovated across the region.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {
-          recent.map((p) => (
-            <figure class="group">
-              <a href={areaHref(p.slug)} class="block aspect-[4/5] border border-stone overflow-hidden mb-4">
-                <Image src={projectImage(p.src)} alt={`${p.title} in ${p.area}`} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
-              </a>
-              <figcaption class="flex items-baseline justify-between gap-4">
-                <span class="font-heading text-headline-sm text-ink">{p.title}</span>
-                <a href={areaHref(p.slug)} class="font-caption text-caption uppercase text-brass-deep hover:text-ink transition-colors whitespace-nowrap">{p.area} &rarr;</a>
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </Container>
-  </section>
+  <BuildingIdeas />
 
   <!-- Request a callback -->
   <section class="py-14 md:py-24 bg-surface-low border-t border-stone">
@@ -160,8 +131,8 @@ const labelClass =
                Deliberately no `toolautosubmit`: the customer presses "Request callback". -->
           <form
             id="callback-form"
-            action={formSubmit.action}
-            method="post"
+            action={preview ? undefined : formSubmit.action}
+            method={preview ? "dialog" : "post"}
             toolname="request_callback"
             tooldescription="Ask Hangard Construction, premium builders in Harefield and West London, to call the customer back about a building project. Fill in the customer's name and phone number. Nothing is sent automatically. The customer reviews the form and presses Request callback themselves."
             class="border border-stone bg-surface rounded-lg p-7 md:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6"
@@ -180,8 +151,8 @@ const labelClass =
               <input id="cb-area" name="area" autocomplete="postal-code" class={inputClass} placeholder="e.g. Watford, WD17" toolparamdescription="The postcode or area where the work will take place, for example 'Watford, WD17'. Optional." />
             </div>
             <div class="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <button type="submit" class="inline-flex items-center justify-center h-[52px] px-8 rounded-md bg-black text-bone font-label text-label uppercase hover:bg-brass hover:text-ink hover:-translate-y-0.5 transition-all duration-300">Request callback</button>
-              <p class="font-caption text-caption text-slate">No obligation. We never share your details.</p>
+              <button type="submit" disabled={preview} class="inline-flex items-center justify-center h-[52px] px-8 rounded-md bg-black text-bone font-label text-label uppercase hover:bg-brass hover:text-ink hover:-translate-y-0.5 transition-all duration-300">Request callback</button>
+              <p class="font-caption text-caption text-slate">{preview ? "Preview only. Callback requests are disabled." : "No obligation. We never share your details."}</p>
             </div>
           </form>
         </div>

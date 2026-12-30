@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import BuildingIdeas from "../../components/BuildingIdeas.astro";
+import { imageDescription } from "../../data/building-ideas";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/Container.astro";
 import Eyebrow from "../../components/Eyebrow.astro";
@@ -84,12 +86,6 @@ const values = [
   { t: "Respect for your home", b: "Dust protection, daily clean-downs and considerate working, because you still live here." },
 ];
 
-const recent = [
-  { src: "p03.png", title: "Side-return extension", slug: "ealing", area: "Ealing" },
-  { src: "p30.png", title: "Mansard loft conversion", slug: "richmond", area: "Richmond" },
-  { src: "p07.png", title: "Full house renovation", slug: "beaconsfield", area: "Beaconsfield" },
-];
-
 const stats = [
   { n: String(totalAreas), l: "towns & boroughs" },
   { n: String(totalRegions), l: "regions, one base" },
@@ -135,7 +131,7 @@ const faqs: FAQ[] = [
   <!-- Hero -->
   <header class="relative flex items-end overflow-hidden min-h-[88dvh] md:min-h-[640px] bg-black text-bone">
     <div class="absolute inset-0 z-0 opacity-40">
-      <Image src={projectImage("p16.png")} alt="Recent project across West London" width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+      <Image src={projectImage("p16.png")} alt={imageDescription("p16.png")} width={1600} quality={55} class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
     </div>
     <div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(to top, rgba(22,29,36,.92), rgba(22,29,36,.6))"></div>
     <div class="absolute top-20 inset-x-0 z-20">
@@ -210,7 +206,7 @@ const faqs: FAQ[] = [
         </div>
         <div class="lg:col-span-5">
           <div class="aspect-[4/5] border border-stone overflow-hidden">
-            <Image src={projectImage("p11.png")} alt="Hangard Construction project in West London" width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
+            <Image src={projectImage("p11.png")} alt={imageDescription("p11.png")} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
           </div>
         </div>
       </div>
@@ -223,7 +219,7 @@ const faqs: FAQ[] = [
       <div class="max-w-2xl mb-6">
         <Eyebrow class="mb-4">Find your area</Eyebrow>
         <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Every town and borough we cover</h2>
-        <p class="font-body text-body-md text-slate mt-4">Pick your area for local knowledge, the projects most in demand there, recent work nearby and answers to the questions we hear most.</p>
+        <p class="font-body text-body-md text-slate mt-4">Choose a town to see the services available, local property details and how to request a quote.</p>
       </div>
       <div>
         {
@@ -315,33 +311,7 @@ const faqs: FAQ[] = [
 
   <ProcessSteps heading="Four stages, one standard, wherever you are." moreHref="/about" />
 
-  <!-- Recent projects -->
-  <section class="py-14 md:py-24">
-    <Container>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-xl">
-          <Eyebrow class="mb-4">Selected work</Eyebrow>
-          <h2 class="font-heading text-headline-lg-mobile md:text-headline-lg font-semibold text-ink">Recent projects across the region</h2>
-        </div>
-        <p class="font-body text-body-md text-slate max-w-sm">A snapshot of homes we've extended, converted and renovated. Each area page has more work from nearby.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {
-          recent.map((p) => (
-            <figure class="group">
-              <a href={areaHref(p.slug)} class="block aspect-[4/5] border border-stone overflow-hidden mb-4">
-                <Image src={projectImage(p.src)} alt={`${p.title} in ${p.area}`} width={760} quality={65} class="w-full h-full object-cover" loading="lazy" />
-              </a>
-              <figcaption class="flex items-baseline justify-between gap-4">
-                <span class="font-heading text-headline-sm text-ink">{p.title}</span>
-                <a href={areaHref(p.slug)} class="font-caption text-caption uppercase text-brass-deep hover:text-ink transition-colors whitespace-nowrap">{p.area} &rarr;</a>
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </Container>
-  </section>
+  <BuildingIdeas />
 
   <RelatedGuides
     title="Guides for homeowners across the region"

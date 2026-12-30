@@ -284,3 +284,13 @@ body {
     animation: none !important;
   }
 }
+
+@media (max-width: 40rem) {
+  .article-body table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+  }
+  .article-body :is(th, td) { padding: 0.7rem 0.4rem; }
+  .article-body th { font-size: 0.72rem; }
+}
